@@ -10,3 +10,25 @@ export const detail = {
 'ecommerce-development':{benefit:'Connect product discovery with a clearer order journey.',output:'Storefront templates, integrated order flows and launch guidance.',notes:['Organize products with useful categories and search.','Design cart and checkout steps around shopper needs.','Connect order information with operational workflows.']},
 'crm-erp-development':{benefit:'Bring customer and operational information into a shared workflow.',output:'Configured business modules, reporting views and training materials.',notes:['Track customer relationships and sales stages.','Map stock and operational processes to business needs.','Create reporting views for decisions and team reviews.']}
 };
+
+export const relatedServices = {
+ 'web-development':['ui-ux-design','ecommerce-development','software-development','cloud-computing'],
+ 'software-development':['crm-erp-development','cloud-computing','web-development','ai-machine-learning'],
+ 'mobile-development':['android-development','ios-development','ui-ux-design','software-development'],
+ 'android-development':['mobile-development','ios-development','ui-ux-design','software-development'],
+ 'ios-development':['mobile-development','android-development','ui-ux-design','software-development'],
+ 'cloud-computing':['software-development','web-development','ai-machine-learning','crm-erp-development'],
+ 'ai-machine-learning':['software-development','cloud-computing','crm-erp-development','ui-ux-design'],
+ 'ui-ux-design':['web-development','mobile-development','ecommerce-development','android-development'],
+ 'ecommerce-development':['web-development','ui-ux-design','crm-erp-development','cloud-computing'],
+ 'crm-erp-development':['software-development','web-development','ai-machine-learning','cloud-computing']
+};
+export const relatedProjects = {
+ 'web-development':'retail-commerce-hub',
+ 'software-development':'operations-workspace',
+ 'mobile-development':'mobile-learning',
+ 'android-development':'mobile-learning',
+ 'ios-development':'mobile-learning',
+ 'ecommerce-development':'retail-commerce-hub',
+ 'crm-erp-development':'operations-workspace'
+};

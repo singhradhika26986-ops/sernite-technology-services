@@ -13,7 +13,7 @@ Contact, quote and career application forms are connected to business API endpoi
 Requirements are Node.js 20.19+ or 22.12+ and a reachable MongoDB database.
 
 1. Install dependencies with `npm --prefix client install` and `npm --prefix server install`.
-2. Copy `server/.env.example` to `server/.env` and provide the environment values described there for your own deployment. Keep the file local.
+2. Provide the required server environment values in your local environment or local server/.env file. Environment files are excluded from the public repository.
 3. Start the API with `npm --prefix server start`.
 4. Start the frontend with `npm --prefix client run dev`.
 5. Open the Vite URL printed in the terminal. The frontend defaults to `http://localhost:5000/api`. Set `VITE_API_URL` in `client/.env.local` if your API differs.
@@ -59,3 +59,4 @@ See [Detailed progress](docs/detailed-progress.md), [HR demonstration script](do
 ## Hosted build
 
 The single-service build and start commands are documented in [Hosting handoff](docs/hosting-handoff.md). A public deployment and GitHub remote are still pending.
+
