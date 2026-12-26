@@ -1,0 +1,12 @@
+﻿const express = require("express");
+const { getPublishedProjects, getAllProjectsAdmin, createProject, updateProject, deleteProject } = require("../controllers/projectController");
+const { protect } = require("../middleware/authMiddleware");
+const { authorizeRoles } = require("../middleware/roleMiddleware");
+const upload = require("../middleware/uploadMiddleware");
+const router = express.Router();
+router.get("/", getPublishedProjects);
+router.get("/admin/all", protect, authorizeRoles("admin", "superadmin"), getAllProjectsAdmin);
+router.post("/", protect, authorizeRoles("admin", "superadmin"), upload.single("coverImage"), createProject);
+router.put("/:id", protect, authorizeRoles("admin", "superadmin"), upload.single("coverImage"), updateProject);
+router.delete("/:id", protect, authorizeRoles("admin", "superadmin"), deleteProject);
+module.exports = router;

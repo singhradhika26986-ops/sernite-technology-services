@@ -1,0 +1,10 @@
+{
+  "name": "sernite-technology-services",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "npm --prefix client run build:hosted",
+    "start": "npm --prefix server run start:website"
+  }
+}
+

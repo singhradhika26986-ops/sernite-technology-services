@@ -1,0 +1,10 @@
+﻿const express = require("express");
+const { getOpenCareers, createCareer, updateCareer, deleteCareer } = require("../controllers/careerController");
+const { protect } = require("../middleware/authMiddleware");
+const { authorizeRoles } = require("../middleware/roleMiddleware");
+const router = express.Router();
+router.get("/", getOpenCareers);
+router.post("/", protect, authorizeRoles("admin", "superadmin"), createCareer);
+router.put("/:id", protect, authorizeRoles("admin", "superadmin"), updateCareer);
+router.delete("/:id", protect, authorizeRoles("admin", "superadmin"), deleteCareer);
+module.exports = router;

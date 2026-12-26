@@ -1,0 +1,12 @@
+﻿const express = require("express");
+const { getPublishedBlogs, getAllBlogsAdmin, createBlog, updateBlog, deleteBlog } = require("../controllers/blogController");
+const { protect } = require("../middleware/authMiddleware");
+const { authorizeRoles } = require("../middleware/roleMiddleware");
+const upload = require("../middleware/uploadMiddleware");
+const router = express.Router();
+router.get("/", getPublishedBlogs);
+router.get("/admin/all", protect, authorizeRoles("admin", "superadmin"), getAllBlogsAdmin);
+router.post("/", protect, authorizeRoles("admin", "superadmin"), upload.single("coverImage"), createBlog);
+router.put("/:id", protect, authorizeRoles("admin", "superadmin"), upload.single("coverImage"), updateBlog);
+router.delete("/:id", protect, authorizeRoles("admin", "superadmin"), deleteBlog);
+module.exports = router;
