@@ -20,7 +20,8 @@ async function main(){
   host.use('/docs',express.static(docs));
   host.use(express.static(dist));
   host.get('*',(_req,res)=>res.sendFile(path.join(dist,'index.html')));
-  const server=host.listen(5001,'127.0.0.1',()=>console.log('Sernite preview running at http://localhost:5001 — temporary demo database'));
+  const port=Number(process.env.PREVIEW_PORT||5001);
+  const server=host.listen(port,'127.0.0.1',()=>console.log('Sernite preview running at http://localhost:'+port+' — temporary demo database'));
   async function stop(){server.close();await mongoose.disconnect();await mongo.stop();process.exit(0)}
   process.once('SIGINT',stop);process.once('SIGTERM',stop);
  } catch(err){await mongoose.disconnect();await mongo.stop();throw err}

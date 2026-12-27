@@ -8,3 +8,19 @@
 @media(max-width:950px){.menu{display:block;border:1px solid var(--line);border-radius:8px;background:white;padding:8px 14px}.links{display:none;position:absolute;top:100%;left:0;right:0;background:white;padding:20px 32px;box-shadow:0 12px 20px #17233b15;align-items:stretch}.links.open{display:flex;flex-direction:column}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-grid{min-height:380px}.steps{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:650px){.wrap{width:calc(100% - 32px)}.nav{min-height:64px}.hero-grid,.split,.footer-grid{grid-template-columns:1fr}.hero-grid{padding:36px 0;gap:24px}.hero .art{height:250px;min-height:200px}.grid{grid-template-columns:1fr}.section{padding:42px 0}.section-head,.cta{align-items:start;flex-direction:column}.page-head{padding:38px 0}.steps{grid-template-columns:1fr 1fr}.form{padding:18px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.filter-bar{display:flex;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.filter-bar .search{margin:0;min-width:min(230px,100%);flex:1}
+.search select{width:100%;border:1px solid #bec7da;border-radius:9px;padding:11px 12px;background:white;color:var(--ink)}
+.content-visual,.project-visual{display:block;width:100%;aspect-ratio:360/190;object-fit:cover;background:#ebe9ff}
+.project-visual{overflow:hidden;background:radial-gradient(ellipse at 65% 20%,#e9e4ff,#bbb6ef)}
+.visual-1{background:radial-gradient(ellipse at 65% 20%,#d9f4ec,#a9cfc6)}
+.visual-2{background:radial-gradient(ellipse at 65% 20%,#fbe5f5,#c9b3e8)}
+.project-visual svg{display:block;width:100%;height:100%}
+.detail-visual{max-width:700px;overflow:hidden;border-radius:18px;margin-bottom:24px}
+.prose>.content-visual{border-radius:16px;margin:18px 0}
+.byline{font-size:14px;color:var(--muted)}
+.company-contacts a{display:block;text-decoration:underline;text-underline-offset:3px}
+.social-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+.compact-contacts{font-size:14px;color:#c4cde1}
+@media(max-width:650px){.filter-bar{align-items:stretch;flex-direction:column}.filter-bar .search{width:100%}}

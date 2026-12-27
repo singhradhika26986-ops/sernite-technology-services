@@ -1,25 +1,26 @@
 # Client brief delivery status
 
-| Requirement | Status |
-| --- | --- |
-| Home, About, Services, Industries | Implemented |
-| Ten service detail pages | Implemented |
-| Contact and quote forms | Frontend and API integration implemented, temporary MongoDB persistence test passed |
-| Portfolio, case studies and projects | Public views implemented, illustrative fallback content available |
-| Team | Disciplines presented, approved individual profiles pending |
-| Careers | Listing and application submission implemented, temporary MongoDB persistence test passed |
-| Blog listing and detail | Implemented against published API content |
-| Testimonials | Published API content displayed, approved client quotes pending |
-| FAQ | Implemented |
-| Registration and login | Frontend workflow incomplete |
-| User dashboard | Frontend workflow incomplete |
-| Admin dashboard and inquiry management | Frontend workflows incomplete |
-| MongoDB integration | Existing Mongoose models and connection present, configured Atlas connection failed; temporary MongoDB integration test passed |
-| API documentation | Business endpoints documented |
-| Screenshots | 30 route previews captured against the temporary full-stack preview |
-| Demonstration video | Preview recording captured against the temporary full-stack preview |
-| GitHub and deployment | No remote publication completed |
+## Current position
 
-The preview artifacts include the five incomplete account and administration status screens. They do not establish that account operations or database persistence work. Client contact details, social links, approved team profiles and testimonials remain outstanding.
+The 30 requested routes exist. The five account and administration routes are status screens, so the website does not yet meet the full brief. The public pages include the ten service details and business forms.
 
+The page planning estimate is 13 implemented, 12 partial and 5 pending. Counting each partial page as half gives 19/30, or 63.3%. This is a planning estimate, not a production acceptance score. Remaining work includes deployment and client approval.
 
+## Implemented in this revision
+
+- Separate portfolio, case study and project views, with search, categories, project detail links, illustrations and optional project outcomes.
+- Team profiles and company contact channels can be displayed from published database records.
+- Blog search, topic filters, cover images, bylines, publication dates and related articles.
+- Refreshed 30 route screenshots and a local preview recording.
+
+## Remaining
+
+- Account registration, login, user dashboard, admin dashboard and inquiry management are not functional in the frontend. A qualified developer must complete these workflows.
+- Admin interfaces for managing articles, projects, testimonials and career applications remain incomplete.
+- Approved company contacts, social links, team profiles, real project evidence, testimonials and vacancies are needed from the client.
+- A public deployment and persistent production database are required. The local preview uses temporary MongoDB and illustrative records.
+- Capture final evidence after the remaining workflows and deployment are complete.
+
+## Review
+
+Open the GitHub repository for source and the local gallery at /docs/hr-presentation.html on the preview server. The screenshot set includes incomplete account screens and is not proof of those workflows.

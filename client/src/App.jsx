@@ -9,7 +9,7 @@ export default function App(){return <BrowserRouter><Routes><Route element={<Lay
  <Route path="services" element={<Services/>}/><Route path="services/:slug" element={<ServiceDetail/>}/>
  <Route path="industries" element={<Industries/>}/><Route path="contact" element={<Contact/>}/>
  <Route path="portfolio" element={<Work mode="Our portfolio"/>}/><Route path="case-studies" element={<Work mode="Case studies"/>}/>
- <Route path="projects" element={<Work mode="Our projects"/>}/><Route path="case-studies/:slug" element={<CaseDetail/>}/>
+ <Route path="projects" element={<Work mode="Our projects"/>}/><Route path="projects/:slug" element={<CaseDetail projectView/>}/><Route path="case-studies/:slug" element={<CaseDetail/>}/>
  <Route path="team" element={<Team/>}/><Route path="careers" element={<Careers/>}/>
  <Route path="blog" element={<Blog/>}/><Route path="blog/:slug" element={<BlogDetail/>}/>
  <Route path="testimonials" element={<Testimonials/>}/><Route path="faq" element={<FAQ/>}/><Route path="quote" element={<Quote/>}/>

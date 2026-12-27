@@ -1,4 +1,5 @@
 import React, {useState} from 'react';
+import ProjectVisual from './ProjectVisual';
 import {Link,useParams} from 'react-router-dom';
 import {services} from './catalog';
 import {detail,relatedServices,relatedProjects} from './serviceDetail';
@@ -8,6 +9,12 @@ import {Art,Heading,Section,ServiceCards,CTA} from './Layout';
 
 import {useCollection} from './useCollection';
 const action=(to,label)=><Link className="text-link" to={to}>{label} ↗</Link>;
+function ContentVisual({src,variant=0,label='Project'}) {
+ const [failed,setFailed]=useState(false);
+ const base=(import.meta.env.VITE_API_URL||'http://localhost:5000/api').replace(/\/api\/?$/,'');
+ const url=src?.startsWith('/uploads/')?base+src:src;
+ return url&&!failed?<img className="content-visual" src={url} alt={label} loading="lazy" onError={()=>setFailed(true)}/>:<ProjectVisual variant={variant} label={label}/>;
+}
 function Projects({items=concepts}){return <div className="grid">{items.map((p,i)=><Link className="card project" key={p.slug} to={'/case-studies/'+p.slug}><Art variant={i+1}/><div className="card-body"><span className="eyebrow">{p.category}{concepts.some(c=>c.slug===p.slug) ? " · Illustrative concept" : ""}</span><h3>{p.title}</h3><p>{p.summary||p.description}</p><div className="chips">{(p.techStack||[]).map(t=><span key={t}>{t}</span>)}</div><span className="more">View case study ↗</span></div></Link>)}</div>}
 export function Home(){
  const projects=useCollection('/projects');
@@ -35,19 +42,55 @@ export function ServiceDetail(){const {slug}=useParams();const s=services.find(x
  <Section title="Tools and delivery"><p className="lead">{detail[s.slug].output}</p><div className="chips">{s.tools.map(t=><span key={t}>{t}</span>)}</div><ol className="steps">{s.steps.map(t=><li key={t}>{t}</li>)}</ol></Section>
  {relatedProjects[slug]&&<Section title="Related project concept"><div className="card"><h3>{concepts.find(p=>p.slug===relatedProjects[slug]).title}</h3><p>Explore an illustrative project approach for this service.</p>{action("/case-studies/"+relatedProjects[slug],"View case study")}</div></Section>}<Section title="Related services"><div className="chips">{services.filter(x=>relatedServices[slug].includes(x.slug)).map(x=><Link key={x.slug} to={'/services/'+x.slug}>{x.title} ↗</Link>)}</div></Section><CTA/></>}
 export function Industries(){return <><Heading eyebrow="Sectors" title="Industries we serve">Explore how technology can support different business environments.</Heading><Section title="Sector solutions"><div className="grid">{industries.map(([name,challenge,solution,service])=><article className="card" key={name}><h3>{name}</h3><p>{challenge}</p><p>{solution}</p>{action('/services/'+service,'Related service')}<p>{action('/quote?service='+encodeURIComponent(name),'Enquire')}</p></article>)}</div></Section><CTA/></>}
-export function Work({mode}){const data=useCollection('/projects');const items=data.items.length?data.items:concepts;
- return <><Heading eyebrow="Our work" title={mode}>Explore project approaches, technologies and delivery considerations.</Heading><Section title={data.items.length?'Published projects':'Illustrative project concepts'}>{data.error&&<p className="notice">{data.error} Showing reference concepts.</p>}<Projects items={items}/></Section>
- <div className="wrap actions">{action('/portfolio','Portfolio')}{action('/case-studies','Case studies')}{action('/projects','Projects')}</div><CTA/></>}
-export function CaseDetail(){const {slug}=useParams();const data=useCollection('/projects');const p=data.items.find(x=>x.slug===slug)||concepts.find(x=>x.slug===slug);if(!p)return data.loading?<p className="wrap">Loading…</p>:<Missing/>;
- return <><Heading eyebrow="Case study" title={p.title}>{p.summary}</Heading><Section title="Solution overview"><p className="lead">{p.description}</p><div className="chips">{(p.techStack||[]).map(t=><span key={t}>{t}</span>)}</div>{(p.service||concepts.find(c=>c.slug===p.slug)?.service)&&action('/services/'+(p.service||concepts.find(c=>c.slug===p.slug).service),'Related service')}</Section><CTA/></>}
-export function BlogCards({items}){return <div className="grid">{items.map((b,i)=><Link key={b.slug} className="card project" to={'/blog/'+b.slug}><Art variant={i+2}/><div className="card-body"><span className="eyebrow">{b.category||b.tags?.[0]||'Insights'}</span><h3>{b.title}</h3><p>{b.excerpt}</p><span className="more">Read article ↗</span></div></Link>)}</div>}
-export function Blog(){const data=useCollection('/blogs');const [q,setQ]=useState('');const items=data.items.filter(b=>(b.title+' '+(b.tags||[]).join(' ')).toLowerCase().includes(q.toLowerCase()));
- return <><Heading eyebrow="Journal" title="Insights & updates">Ideas on building and operating digital products.</Heading><Section title="Articles"><label className="search">Search articles<input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search by title or topic"/></label>{data.loading?<p>Loading…</p>:data.error?<p className="notice">{data.error}</p>:items.length?<BlogCards items={items}/>:<p>No matching articles yet.</p>}</Section><CTA/></>}
+export function Work({mode}) {
+ const data=useCollection('/projects'); const [query,setQuery]=useState(''); const [category,setCategory]=useState('');
+ const source=data.items.length?data.items:concepts;
+ const categories=[...new Set(source.map(p=>p.category).filter(Boolean))].sort();
+ const items=source.filter(p=>(!category||p.category===category)&&[p.title,p.summary,p.category,...(p.techStack||[])].join(' ').toLowerCase().includes(query.toLowerCase()));
+ const isProjects=mode==='Our projects';
+ const isCases=mode==='Case studies';
+ const title=isProjects?'Project directory':isCases?'Selected case studies':'Portfolio highlights';
+ const description=isProjects?'Browse project scope, technology choices and related services.':isCases?'Explore the challenge, proposed approach and deliverables behind each project.':'Explore examples of the digital experiences Sernite can help plan and build.';
+ return <><Heading eyebrow="Our work" title={mode}>{description}</Heading><Section title={title}>
+ {data.error&&<p className="notice">{data.error} Showing reference concepts.</p>}
+ <div className="filter-bar"><label className="search">Search projects<input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Title or technology"/></label>
+ <label className="search">Category<select value={category} onChange={e=>setCategory(e.target.value)}><option value="">All categories</option>{categories.map(c=><option key={c}>{c}</option>)}</select></label></div>
+ {data.loading?<p>Loading projects…</p>:items.length?<div className="grid">{items.map((p,i)=><Link className="card project" key={p.slug} to={(isProjects?'/projects/':'/case-studies/')+p.slug}>
+ <ContentVisual src={p.coverImage} variant={i+1} label={p.title}/><div className="card-body"><span className="eyebrow">{p.category}{concepts.some(c=>c.slug===p.slug)?' · Illustrative concept':''}</span><h3>{p.title}</h3><p>{p.summary||p.description}</p><div className="chips">{(p.techStack||[]).map(t=><span key={t}>{t}</span>)}</div><span className="more">{isProjects?'View project':'View case study'} ↗</span></div></Link>)}</div>:<p>No projects match your filters.</p>}
+ </Section><div className="wrap actions">{action('/portfolio','Portfolio')}{action('/case-studies','Case studies')}{action('/projects','Projects')}</div><CTA/></>;
+}
+export function CaseDetail({projectView=false}) {
+ const {slug}=useParams(); const data=useCollection('/projects'); const p=data.items.find(x=>x.slug===slug)||concepts.find(x=>x.slug===slug);
+ if(!p)return data.loading?<p className="wrap">Loading…</p>:<Missing/>;
+ const service=p.service||concepts.find(c=>c.slug===p.slug)?.service;
+ const illustrative=concepts.some(c=>c.slug===p.slug);
+ return <><Heading eyebrow={projectView?'Project details':'Case study'} title={p.title}>{p.summary}</Heading>
+ <Section title={illustrative?'Illustrative concept':'Project overview'}><div className="detail-visual"><ContentVisual src={p.coverImage} label={p.title}/></div>
+ {p.client&&<p><strong>Client:</strong> {p.client}</p>}
+ <div className="prose"><p className="lead">{p.description}</p>
+ {p.challenge&&<><h3>Business challenge</h3><p>{p.challenge}</p></>}
+ {p.approach&&<><h3>Implementation approach</h3><p>{p.approach}</p></>}
+ {!!p.deliverables?.length&&<><h3>Deliverables</h3><ul>{p.deliverables.map(d=><li key={d}>{d}</li>)}</ul></>}
+ {p.outcomes&&<><h3>Outcomes</h3><p>{p.outcomes}</p></>}
+ <h3>Technology stack</h3><div className="chips">{(p.techStack||[]).map(t=><span key={t}>{t}</span>)}</div>
+ <div className="actions">{service&&action('/services/'+service,'Related service')}{action((projectView?'/case-studies/':'/projects/')+p.slug,projectView?'Read case study':'View project')}{action('/quote?service='+encodeURIComponent(p.title),'Discuss a similar project')}</div>
+ </div></Section><CTA/></>;
+}
+export function BlogCards({items}){return <div className="grid">{items.map((b,i)=><Link key={b.slug} className="card project" to={'/blog/'+b.slug}><ContentVisual src={b.coverImage} variant={i+2} label={b.title}/><div className="card-body"><span className="eyebrow">{b.tags?.[0]||'Insights'}</span><h3>{b.title}</h3><p>{b.excerpt}</p><p className="byline">{[b.authorName,b.publishedAt?new Date(b.publishedAt).toLocaleDateString():null].filter(Boolean).join(' · ')}</p><span className="more">Read article ↗</span></div></Link>)}</div>}
+export function Blog(){const data=useCollection('/blogs');const [q,setQ]=useState('');const [topic,setTopic]=useState('');
+ const topics=[...new Set(data.items.flatMap(b=>b.tags||[]))].sort();
+ const items=data.items.filter(b=>(!topic||(b.tags||[]).includes(topic))&&[b.title,b.excerpt,...(b.tags||[])].join(' ').toLowerCase().includes(q.toLowerCase()));
+ return <><Heading eyebrow="Journal" title="Insights & updates">Ideas on building and operating digital products.</Heading><Section title="Articles"><div className="filter-bar"><label className="search">Search articles<input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search by title or topic"/></label>
+ <label className="search">Topic<select value={topic} onChange={e=>setTopic(e.target.value)}><option value="">All topics</option>{topics.map(t=><option key={t}>{t}</option>)}</select></label></div>
+ {data.loading?<p>Loading…</p>:data.error?<p className="notice">{data.error}</p>:items.length?<BlogCards items={items}/>:<p>No matching articles yet.</p>}</Section><CTA/></>}
 export function BlogDetail(){const {slug}=useParams();const data=useCollection('/blogs');const b=data.items.find(x=>x.slug===slug);if(!b)return data.loading?<p className="wrap">Loading…</p>:<Missing/>;
- return <><Heading eyebrow={b.tags?.[0]||'Insights'} title={b.title}>{b.excerpt}</Heading><Section title="Article"><div className="prose"><p>{b.publishedAt?new Date(b.publishedAt).toLocaleDateString():''}</p>{String(b.content).split(/\n+/).map((p,i)=><p key={i}>{p}</p>)}{action('/blog','Back to insights')}</div></Section>{data.items.some(x=>x.slug!==slug)&&<Section title="Related articles"><BlogCards items={data.items.filter(x=>x.slug!==slug).slice(0,3)}/></Section>}</>}
+ return <><Heading eyebrow={b.tags?.[0]||'Insights'} title={b.title}>{b.excerpt}</Heading><Section title="Article"><div className="prose"><p className="byline">{[b.authorName,b.publishedAt?new Date(b.publishedAt).toLocaleDateString():null].filter(Boolean).join(' · ')}</p>{b.coverImage&&<ContentVisual src={b.coverImage} label={b.title}/>}
+ {String(b.content).split(/\n+/).map((p,i)=><p key={i}>{p}</p>)}{action('/blog','Back to insights')}</div></Section>{data.items.some(x=>x.slug!==slug)&&<Section title="Related articles"><BlogCards items={data.items.filter(x=>x.slug!==slug).slice(0,3)}/></Section>}</>}
 export function TestimonialCards({items}){return <div className="grid">{items.map(t=><article className="card" key={t._id}><p className="quote">“{t.quote}”</p><h3>{t.authorName}</h3><p>{[t.role,t.company].filter(Boolean).join(' · ')}</p></article>)}</div>}
 export function Testimonials(){const data=useCollection('/testimonials');return <><Heading eyebrow="Client feedback" title="Testimonials">Perspectives shared by clients and approved for publication.</Heading><Section title="Client perspectives">{data.loading?<p>Loading…</p>:data.error?<p className="notice">{data.error}</p>:data.items.length?<TestimonialCards items={data.items}/>:<p>No approved testimonials have been published yet.</p>}</Section><CTA/></>}
-export function Team(){return <><Heading eyebrow="Company" title="Our team">Meet the disciplines behind Sernite’s collaborative delivery approach.</Heading><Section title="Our areas of expertise"><div className="grid">{[['Product & strategy','Discovery, planning and delivery coordination.'],['Design','Research, interaction design and visual systems.'],['Engineering','Web, mobile, cloud and business applications.']].map(([t,d])=><article className="card" key={t}><h3>{t}</h3><p>{d}</p></article>)}</div><p>Individual profiles will be added when approved by the team.</p></Section><CTA/></>}
+export function Team(){const data=useCollection('/team');return <><Heading eyebrow="Company" title="Our team">Meet the people and disciplines behind Sernite’s collaborative delivery approach.</Heading>
+ <Section title="Team profiles">{data.loading?<p>Loading profiles…</p>:data.items.length?<div className="grid">{data.items.map((m,i)=><article className="card project" key={m._id}><ContentVisual src={m.photograph} variant={i} label={m.name}/><div className="card-body"><span className="eyebrow">{m.role}</span><h3>{m.name}</h3><p>{m.introduction}</p><div className="chips">{(m.expertise||[]).map(x=><span key={x}>{x}</span>)}</div></div></article>)}</div>:<p>{data.error?'Team profiles are temporarily unavailable.':'Individual profiles will appear when approved for publication.'}</p>}</Section>
+ <Section title="How we collaborate"><div className="grid">{[['Product & strategy','Discovery, planning and delivery coordination.'],['Design','Research, interaction design and visual systems.'],['Engineering','Web, mobile, cloud and business applications.']].map(([t,d])=><article className="card" key={t}><h3>{t}</h3><p>{d}</p></article>)}</div></Section><CTA/></>}
 export function FAQ(){return <><Heading eyebrow="Help" title="Frequently asked questions">Answers about working with Sernite.</Heading><Section title="Project and service questions"><div className="prose">{faqs.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></Section><CTA/></>}
 export function Missing(){return <div className="wrap section"><h1>Page not found</h1>{action('/','Return home')}</div>}
 

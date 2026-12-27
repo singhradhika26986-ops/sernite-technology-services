@@ -28,19 +28,20 @@ Published blogs, projects, careers and testimonials are loaded from the API. Opt
 
 Run `npm --prefix server test` for the temporary MongoDB business integration test. The test requires the server environment values used by the existing application and may download a MongoDB binary.
 
-Screenshots are in `docs/screenshots/desktop`. The preview recording is in `docs/demo-recording`. These were captured with local public-content fixtures. Account and admin screenshots show incomplete status pages. The recording does not demonstrate database persistence.
+Screenshots are in `docs/screenshots/desktop`. The preview recording is in `docs/demo-recording`. These were captured against the local full-stack preview. Account and admin screenshots show incomplete status pages. The recording does not demonstrate database persistence.
 
-To reproduce the preview, build the client, start `npm --prefix client run preview -- --port 4173`, install Chromium with `npx playwright install chromium` from the client directory, then run `node scripts/capture.mjs` from that directory.
+To reproduce the preview, build the client, start `npm --prefix server run preview` with PREVIEW_PORT set to 5002, install Chromium with `npx playwright install chromium` from the client directory, then run `node scripts/capture.mjs` from that directory.
 
 ## Documentation
 
 - [Architecture](docs/architecture.md)
 - [Business API reference](docs/api-docs.md)
 - [Delivery status](docs/delivery-status.md)
+- [Content handoff](docs/content-handoff.md)
 
 ## Delivery dependencies
 
-A dedicated GitHub repository with write access and hosting accounts are needed for publication. No live deployment or GitHub push has been made. Database-backed form submissions require a reachable MongoDB instance.
+A dedicated GitHub repository with write access and hosting accounts are needed for publication. The source has been published to the linked GitHub repository. A public deployment is still pending. Database-backed form submissions require a reachable MongoDB instance.
 
 
 ## Local full-stack evaluation preview
@@ -58,5 +59,5 @@ See [Detailed progress](docs/detailed-progress.md), [HR demonstration script](do
 
 ## Hosted build
 
-The single-service build and start commands are documented in [Hosting handoff](docs/hosting-handoff.md). A public deployment and GitHub remote are still pending.
+The single-service build and start commands are documented in [Hosting handoff](docs/hosting-handoff.md). A public deployment is still pending.
 

@@ -1,4 +1,4 @@
-﻿const mongoose = require("mongoose");
+const mongoose = require("mongoose");
 
 const blogSchema = new mongoose.Schema(
   {
@@ -8,6 +8,7 @@ const blogSchema = new mongoose.Schema(
     content: { type: String, required: true },
     coverImage: { type: String, default: "" },
     tags: [{ type: String, trim: true }],
+    authorName: { type: String, default: "" },
     author: { type: mongoose.Schema.Types.ObjectId, ref: "Admin", default: null },
     isPublished: { type: Boolean, default: false },
     publishedAt: { type: Date, default: null },

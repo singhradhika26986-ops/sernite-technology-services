@@ -2,7 +2,7 @@
 
 ## Current state
 
-The repository has a tested single-service website entry point. No GitHub remote or public hosting deployment has been created. The local evaluation preview is separate from the hosted entry point.
+The repository has a tested single-service website entry point. The GitHub repository has been published. Public hosting is pending. The local evaluation preview is separate from the hosted entry point.
 
 ## Build and start
 

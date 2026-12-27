@@ -1,6 +1,7 @@
 import React, {useState} from 'react';
 import {Link, NavLink, Outlet, useLocation} from 'react-router-dom';
 import {services} from './catalog';
+import CompanyContacts from './CompanyContacts';
 const year = new Date().getFullYear();
 export function Art({variant=0}) {
  return <div className={'art art-'+(variant%4)} aria-hidden="true"><div className="orb"><i/><i/><i/><i/><i/><i/><i/></div></div>;
@@ -15,7 +16,7 @@ export function Layout(){
  {[['/about','About'],['/services','Services'],['/industries','Industries'],['/portfolio','Portfolio'],['/blog','Insights'],['/careers','Careers']].map(([to,label])=><NavLink key={to} to={to}>{label}</NavLink>)}
  <Link className="button small" to="/quote">Request a quote ↗</Link></nav></div></header>
  <main><Outlet/></main>
- <footer><div className="wrap footer-grid"><div><Link className="brand" to="/"><span className="mark">S</span>Sernite.</Link><p>Technology services for growing businesses.</p></div>
+ <footer><div className="wrap footer-grid"><div><Link className="brand" to="/"><span className="mark">S</span>Sernite.</Link><p>Technology services for growing businesses.</p><CompanyContacts compact/></div>
  <div><h3>Explore</h3>{[['/about','About us'],['/services','Services'],['/portfolio','Portfolio'],['/team','Our team']].map(([p,l])=><Link key={p} to={p}>{l}</Link>)}</div>
  <div><h3>Connect</h3>{[['/contact','Contact'],['/quote','Request a quote'],['/faq','FAQs'],['/login','Account']].map(([p,l])=><Link key={p} to={p}>{l}</Link>)}</div></div><div className="wrap copyright">© {year} Sernite · Technology Services</div></footer></>;
 }

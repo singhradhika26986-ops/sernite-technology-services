@@ -4,8 +4,8 @@
     "title": "Home",
     "route": "/",
     "status": "Partial",
-    "done": "Responsive hero, navigation, service cards, project and blog previews, industry links and quote CTA built with shared React components.",
-    "next": "Add approved contact details, social links and real client feedback.",
+    "done": "Responsive homepage, service and project previews, blog and testimonial sections. Published company contact channels can appear in the footer.",
+    "next": "Provide approved contact channels and client feedback.",
     "image": "01-home.png"
   },
   {
@@ -40,8 +40,8 @@
     "title": "Contact Us",
     "route": "/contact",
     "status": "Partial",
-    "done": "Labeled form posts to the contact API. Client feedback and server validation are present. Temporary MongoDB persistence test passed.",
-    "next": "Add approved company contact channels and confirm hosted submission.",
+    "done": "Contact form submits to the business API. Published company contact details can be displayed from the company profile.",
+    "next": "Provide approved company contact details and confirm hosted submissions.",
     "image": "05-contact.png"
   },
   {
@@ -139,8 +139,8 @@
     "title": "Our Portfolio",
     "route": "/portfolio",
     "status": "Partial",
-    "done": "Project cards load published records from MongoDB. Three illustrative projects are available in the preview.",
-    "next": "Replace examples with approved client projects and finish admin management.",
+    "done": "Portfolio includes search, category filtering, project visuals and detail links.",
+    "next": "Replace illustrative concepts with approved work; complete content management interface.",
     "image": "16-portfolio.png"
   },
   {
@@ -148,8 +148,8 @@
     "title": "Case Studies",
     "route": "/case-studies",
     "status": "Partial",
-    "done": "Project listing links to detail routes showing descriptions, technologies and available service links.",
-    "next": "Add approved challenges, implementation details and evidenced outcomes.",
+    "done": "Case studies show available challenge, approach, deliverables, outcomes and related services.",
+    "next": "Provide approved case study evidence and outcomes.",
     "image": "17-case-studies.png"
   },
   {
@@ -157,8 +157,8 @@
     "title": "Our Projects",
     "route": "/projects",
     "status": "Partial",
-    "done": "Published project records appear in a dedicated project listing.",
-    "next": "Complete the management interface and verify project create, edit and delete flows.",
+    "done": "Project directory and individual project views link to case studies and services.",
+    "next": "Complete administrative project management interface.",
     "image": "18-projects.png"
   },
   {
@@ -166,8 +166,8 @@
     "title": "Our Team",
     "route": "/team",
     "status": "Partial",
-    "done": "Responsive cards introduce the product, design and engineering disciplines.",
-    "next": "Add approved names, roles, biographies and photographs.",
+    "done": "Published team profiles can render names, roles, biographies, photographs and expertise from the team API.",
+    "next": "Provide approved profiles and photographs.",
     "image": "19-team.png"
   },
   {
@@ -184,8 +184,8 @@
     "title": "Blog Listing",
     "route": "/blog",
     "status": "Partial",
-    "done": "Published articles load from the API and can be searched by title or tag. Three editorial examples are seeded in the preview.",
-    "next": "Approve editorial content and complete publishing management.",
+    "done": "Blog listing loads published articles with search, topic filter, cover images and bylines when supplied.",
+    "next": "Approve article copy, bylines and imagery.",
     "image": "21-blog.png"
   },
   {
@@ -193,8 +193,8 @@
     "title": "Blog Details",
     "route": "/blog/planning-a-web-platform",
     "status": "Partial",
-    "done": "A slug-based route renders the selected article and a link back to the journal.",
-    "next": "Confirm author attribution and add approved article imagery.",
+    "done": "Article view renders full content, available cover image, byline, date and related posts.",
+    "next": "Supply approved article metadata and images.",
     "image": "22-blog-planning-a-web-platform.png"
   },
   {

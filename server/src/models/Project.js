@@ -1,4 +1,4 @@
-﻿const mongoose = require("mongoose");
+const mongoose = require("mongoose");
 
 const projectSchema = new mongoose.Schema(
   {
@@ -9,6 +9,11 @@ const projectSchema = new mongoose.Schema(
     summary: { type: String, default: "" },
     description: { type: String, required: true },
     techStack: [{ type: String, trim: true }],
+    challenge: { type: String, default: "" },
+    approach: { type: String, default: "" },
+    deliverables: [{ type: String, trim: true }],
+    outcomes: { type: String, default: "" },
+    service: { type: String, default: "" },
     coverImage: { type: String, default: "" },
     liveUrl: { type: String, default: "" },
     repoUrl: { type: String, default: "" },
