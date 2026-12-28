@@ -12,7 +12,7 @@
 
 ## Pending
 
-- Registration, login, user dashboard, admin dashboard and inquiry management remain status screens in the frontend. The existing backend account and management modules do not establish a complete user workflow.
+- Registration and login remain status screens. Dashboard summaries and an inquiry workspace now have reusable views, but live account data and status updates are not connected. See business-workspace.md.
 - Render service exists at https://sernite-technology-services.onrender.com, but the last deployment failed because the required MONGO_URI was missing. Atlas shows an active cluster in the user screenshot. Application connectivity has not been confirmed.
 - Approved company information, team photos, actual project outcomes, testimonials and vacancies are still needed.
 - Capture final evidence from the hosted application once the missing workflows and database connection are available.
