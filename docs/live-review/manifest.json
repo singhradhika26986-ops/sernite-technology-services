@@ -1,0 +1,216 @@
+{
+  "source": "https://sernite-technology-services.onrender.com",
+  "capturedAt": "2026-12-28T12:23:03.189Z",
+  "pages": [
+    {
+      "number": 1,
+      "title": "Home",
+      "route": "/",
+      "httpStatus": 200,
+      "image": "01-home.png"
+    },
+    {
+      "number": 2,
+      "title": "About Us",
+      "route": "/about",
+      "httpStatus": 200,
+      "image": "02-about.png"
+    },
+    {
+      "number": 3,
+      "title": "Our Services",
+      "route": "/services",
+      "httpStatus": 200,
+      "image": "03-services.png"
+    },
+    {
+      "number": 4,
+      "title": "Industries We Serve",
+      "route": "/industries",
+      "httpStatus": 200,
+      "image": "04-industries.png"
+    },
+    {
+      "number": 5,
+      "title": "Contact Us",
+      "route": "/contact",
+      "httpStatus": 200,
+      "image": "05-contact.png"
+    },
+    {
+      "number": 6,
+      "title": "Web Development",
+      "route": "/services/web-development",
+      "httpStatus": 200,
+      "image": "06-services-web-development.png"
+    },
+    {
+      "number": 7,
+      "title": "Software Development",
+      "route": "/services/software-development",
+      "httpStatus": 200,
+      "image": "07-services-software-development.png"
+    },
+    {
+      "number": 8,
+      "title": "Mobile App Development",
+      "route": "/services/mobile-development",
+      "httpStatus": 200,
+      "image": "08-services-mobile-development.png"
+    },
+    {
+      "number": 9,
+      "title": "Android App Development",
+      "route": "/services/android-development",
+      "httpStatus": 200,
+      "image": "09-services-android-development.png"
+    },
+    {
+      "number": 10,
+      "title": "iOS App Development",
+      "route": "/services/ios-development",
+      "httpStatus": 200,
+      "image": "10-services-ios-development.png"
+    },
+    {
+      "number": 11,
+      "title": "Cloud Computing",
+      "route": "/services/cloud-computing",
+      "httpStatus": 200,
+      "image": "11-services-cloud-computing.png"
+    },
+    {
+      "number": 12,
+      "title": "AI & Machine Learning",
+      "route": "/services/ai-machine-learning",
+      "httpStatus": 200,
+      "image": "12-services-ai-machine-learning.png"
+    },
+    {
+      "number": 13,
+      "title": "UI/UX Design",
+      "route": "/services/ui-ux-design",
+      "httpStatus": 200,
+      "image": "13-services-ui-ux-design.png"
+    },
+    {
+      "number": 14,
+      "title": "E-commerce Development",
+      "route": "/services/ecommerce-development",
+      "httpStatus": 200,
+      "image": "14-services-ecommerce-development.png"
+    },
+    {
+      "number": 15,
+      "title": "Custom CRM & ERP",
+      "route": "/services/crm-erp-development",
+      "httpStatus": 200,
+      "image": "15-services-crm-erp-development.png"
+    },
+    {
+      "number": 16,
+      "title": "Our Portfolio",
+      "route": "/portfolio",
+      "httpStatus": 200,
+      "image": "16-portfolio.png"
+    },
+    {
+      "number": 17,
+      "title": "Case Studies",
+      "route": "/case-studies",
+      "httpStatus": 200,
+      "image": "17-case-studies.png"
+    },
+    {
+      "number": 18,
+      "title": "Our Projects",
+      "route": "/projects",
+      "httpStatus": 200,
+      "image": "18-projects.png"
+    },
+    {
+      "number": 19,
+      "title": "Our Team",
+      "route": "/team",
+      "httpStatus": 200,
+      "image": "19-team.png"
+    },
+    {
+      "number": 20,
+      "title": "Careers",
+      "route": "/careers",
+      "httpStatus": 200,
+      "image": "20-careers.png"
+    },
+    {
+      "number": 21,
+      "title": "Blog Listing",
+      "route": "/blog",
+      "httpStatus": 200,
+      "image": "21-blog.png"
+    },
+    {
+      "number": 22,
+      "title": "Blog Details",
+      "route": "/blog/demo-planning-a-website",
+      "httpStatus": 200,
+      "image": "22-blog-planning-a-web-platform.png"
+    },
+    {
+      "number": 23,
+      "title": "Testimonials",
+      "route": "/testimonials",
+      "httpStatus": 200,
+      "image": "23-testimonials.png"
+    },
+    {
+      "number": 24,
+      "title": "Frequently Asked Questions",
+      "route": "/faq",
+      "httpStatus": 200,
+      "image": "24-faq.png"
+    },
+    {
+      "number": 25,
+      "title": "Request a Quote",
+      "route": "/quote",
+      "httpStatus": 200,
+      "image": "25-quote.png"
+    },
+    {
+      "number": 26,
+      "title": "User Registration",
+      "route": "/register",
+      "httpStatus": 200,
+      "image": "26-register.png"
+    },
+    {
+      "number": 27,
+      "title": "User Login",
+      "route": "/login",
+      "httpStatus": 200,
+      "image": "27-login.png"
+    },
+    {
+      "number": 28,
+      "title": "User Dashboard",
+      "route": "/dashboard",
+      "httpStatus": 200,
+      "image": "28-dashboard.png"
+    },
+    {
+      "number": 29,
+      "title": "Admin Dashboard",
+      "route": "/admin",
+      "httpStatus": 200,
+      "image": "29-admin.png"
+    },
+    {
+      "number": 30,
+      "title": "Manage Contact Inquiries",
+      "route": "/admin/inquiries",
+      "httpStatus": 200,
+      "image": "30-admin-inquiries.png"
+    }
+  ]
+}
