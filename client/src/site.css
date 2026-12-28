@@ -34,3 +34,5 @@ main:focus{outline:none}
 .prose .actions{margin-top:20px}
 
 .field-hint{color:var(--muted);font-weight:400;line-height:1.4}
+
+.record-list{display:grid;gap:10px}.record-row{display:grid;text-align:left;gap:4px;background:white;border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--ink)}.record-row.selected{border-color:var(--accent)}.record-row span,.record-row small{color:var(--muted)}.record-message{white-space:pre-wrap;overflow-wrap:anywhere}

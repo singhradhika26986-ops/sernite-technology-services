@@ -2,6 +2,7 @@ import React from 'react';
 import {BrowserRouter,Routes,Route} from 'react-router-dom';
 import {Layout} from './Layout';
 import SearchPage from './SearchPage';
+import {AdminOverview,InquiryPage,UserOverview} from './BusinessWorkspace';
 import {Home,About,Services,ServiceDetail,Industries,Work,CaseDetail,Blog,BlogDetail,Testimonials,Team,FAQ,Missing} from './Pages';
 import {Contact,Quote,Careers,AccountPage} from './Forms';
 import './site.css';
@@ -14,6 +15,7 @@ export default function App(){return <BrowserRouter><Routes><Route element={<Lay
  <Route path="team" element={<Team/>}/><Route path="careers" element={<Careers/>}/>
  <Route path="blog" element={<Blog/>}/><Route path="blog/:slug" element={<BlogDetail/>}/>
  <Route path="testimonials" element={<Testimonials/>}/><Route path="faq" element={<FAQ/>}/><Route path="quote" element={<Quote/>}/>
- {[['register','User registration'],['login','User login'],['dashboard','User dashboard'],['admin','Admin dashboard'],['admin/inquiries','Manage contact inquiries']].map(([path,title])=><Route key={path} path={path} element={<AccountPage title={title}/>}/>)}
+ <Route path="dashboard" element={<UserOverview/>}/><Route path="admin" element={<AdminOverview/>}/><Route path="admin/inquiries" element={<InquiryPage/>}/>
+ {[['register','User registration'],['login','User login']].map(([path,title])=><Route key={path} path={path} element={<AccountPage title={title}/>}/>)}
  <Route path="*" element={<Missing/>}/>
  </Route></Routes></BrowserRouter>}
