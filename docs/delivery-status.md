@@ -1,26 +1,22 @@
-# Client brief delivery status
+# Sernite delivery status
 
-## Current position
+## Available locally
 
-The 30 requested routes exist. The five account and administration routes are status screens, so the website does not yet meet the full brief. The public pages include the ten service details and business forms.
+- React pages for the public website, including ten service detail pages with individual deliverables.
+- Portfolio and case studies with examples labelled as illustrative.
+- Search for services, industries, projects, articles, careers and FAQs.
+- Contact, quote and career application forms connected to business APIs.
+- Published company profile, team, blog and testimonial fields supported.
+- Local full stack preview with temporary MongoDB, 30 screenshots, a recording and an offline review ZIP.
+- GitHub source published at https://github.com/singhradhika26986-ops/sernite-technology-services.
 
-The page planning estimate is 13 implemented, 12 partial and 5 pending. Counting each partial page as half gives 19/30, or 63.3%. This is a planning estimate, not a production acceptance score. Remaining work includes deployment and client approval.
+## Pending
 
-## Implemented in this revision
-
-- Separate portfolio, case study and project views, with search, categories, project detail links, illustrations and optional project outcomes.
-- Team profiles and company contact channels can be displayed from published database records.
-- Blog search, topic filters, cover images, bylines, publication dates and related articles.
-- Refreshed 30 route screenshots and a local preview recording.
-
-## Remaining
-
-- Account registration, login, user dashboard, admin dashboard and inquiry management are not functional in the frontend. A qualified developer must complete these workflows.
-- Admin interfaces for managing articles, projects, testimonials and career applications remain incomplete.
-- Approved company contacts, social links, team profiles, real project evidence, testimonials and vacancies are needed from the client.
-- A public deployment and persistent production database are required. The local preview uses temporary MongoDB and illustrative records.
-- Capture final evidence after the remaining workflows and deployment are complete.
+- Registration, login, user dashboard, admin dashboard and inquiry management remain status screens in the frontend. The existing backend account and management modules do not establish a complete user workflow.
+- Render service exists at https://sernite-technology-services.onrender.com, but the last deployment failed because the required MONGO_URI was missing. Atlas shows an active cluster in the user screenshot. Application connectivity has not been confirmed.
+- Approved company information, team photos, actual project outcomes, testimonials and vacancies are still needed.
+- Capture final evidence from the hosted application once the missing workflows and database connection are available.
 
 ## Review
 
-Open the GitHub repository for source and the local gallery at /docs/hr-presentation.html on the preview server. The screenshot set includes incomplete account screens and is not proof of those workflows.
+Run npm run preview:local from the project root after installing client and server dependencies. The preview uses a temporary database and illustrative content. It cannot establish production readiness.

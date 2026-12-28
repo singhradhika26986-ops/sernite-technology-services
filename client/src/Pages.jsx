@@ -1,6 +1,7 @@
 import React, {useState} from 'react';
 import ProjectVisual from './ProjectVisual';
 import PageTrail from './PageTrail';
+import {serviceDeliverables} from './serviceDeliverables';
 import {useArticle} from './useArticle';
 import {Link,useParams} from 'react-router-dom';
 import {services} from './catalog';
@@ -43,6 +44,7 @@ export function ServiceDetail(){const {slug}=useParams();const s=services.find(x
  return <><PageTrail items={[{label:'Services',to:'/services'},{label:s.title}]}/><section className="hero compact"><div className="wrap hero-grid"><div><span className="eyebrow">Service / Sernite</span><h1>{s.title}</h1><p>{s.solution}</p><Link className="button" to={'/quote?service='+encodeURIComponent(s.title)}>Request a quote ↗</Link></div><Art variant={services.indexOf(s)}/></div></section>
  <Section title="The business challenge"><p className="lead">{s.problem}</p><p>{detail[s.slug].benefit}</p><div className="grid">{s.features.map((f,i)=><article className="card" key={f}><span className="number">0{i+1}</span><h3>{f}</h3><p>{detail[s.slug].notes[i]}</p></article>)}</div></Section>
  <Section title="Tools and delivery"><p className="lead">{detail[s.slug].output}</p><div className="chips">{s.tools.map(t=><span key={t}>{t}</span>)}</div><ol className="steps">{s.steps.map(t=><li key={t}>{t}</li>)}</ol></Section>
+ <Section title="What you receive"><div className="grid">{(serviceDeliverables[slug]||[]).map(([title,description],i)=><article className="card" key={title}><span className="number">{String(i+1).padStart(2,'0')}</span><h3>{title}</h3><p>{description}</p></article>)}</div></Section>
  {relatedProjects[slug]&&<Section title="Related project concept"><div className="card"><h3>{concepts.find(p=>p.slug===relatedProjects[slug]).title}</h3><p>Explore an illustrative project approach for this service.</p>{action("/case-studies/"+relatedProjects[slug],"View case study")}</div></Section>}<Section title="Related services"><div className="chips">{services.filter(x=>relatedServices[slug].includes(x.slug)).map(x=><Link key={x.slug} to={'/services/'+x.slug}>{x.title} ↗</Link>)}</div></Section><CTA/></>}
 export function Industries(){return <><Heading eyebrow="Sectors" title="Industries we serve">Explore how technology can support different business environments.</Heading><Section title="Sector solutions"><div className="grid">{industries.map(([name,challenge,solution,service])=><article className="card" id={sectorId(name)} key={name}><h3>{name}</h3><p>{challenge}</p><p>{solution}</p>{action('/services/'+service,'Related service')}<p>{action('/quote?service='+encodeURIComponent(name),'Enquire')}</p></article>)}</div></Section><CTA/></>}
 export function Work({mode}) {
