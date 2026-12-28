@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "build": "npm --prefix client run build:hosted",
-    "start": "npm --prefix server run start:website"
+    "start": "npm --prefix server run start:website",
+    "preview:local": "npm --prefix client run build:preview && npm --prefix server run preview"
   }
 }
-

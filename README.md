@@ -44,6 +44,10 @@ To reproduce the preview, build the client, start `npm --prefix server run previ
 A dedicated GitHub repository with write access and hosting accounts are needed for publication. The source has been published to the linked GitHub repository. A public deployment is still pending. Database-backed form submissions require a reachable MongoDB instance.
 
 
+## Quick local preview
+
+From the project root, run `npm run preview:local` after installing client and server dependencies. See [Local preview guide](docs/local-preview-guide.md).
+
 ## Local full-stack evaluation preview
 
 From the project root, run:
