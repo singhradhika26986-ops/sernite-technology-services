@@ -1,11 +1,12 @@
 import React from 'react';
 import {BrowserRouter,Routes,Route} from 'react-router-dom';
 import {Layout} from './Layout';
+import SearchPage from './SearchPage';
 import {Home,About,Services,ServiceDetail,Industries,Work,CaseDetail,Blog,BlogDetail,Testimonials,Team,FAQ,Missing} from './Pages';
 import {Contact,Quote,Careers,AccountPage} from './Forms';
 import './site.css';
 export default function App(){return <BrowserRouter><Routes><Route element={<Layout/>}>
- <Route index element={<Home/>}/><Route path="about" element={<About/>}/>
+ <Route index element={<Home/>}/><Route path="search" element={<SearchPage/>}/><Route path="about" element={<About/>}/>
  <Route path="services" element={<Services/>}/><Route path="services/:slug" element={<ServiceDetail/>}/>
  <Route path="industries" element={<Industries/>}/><Route path="contact" element={<Contact/>}/>
  <Route path="portfolio" element={<Work mode="Our portfolio"/>}/><Route path="case-studies" element={<Work mode="Case studies"/>}/>

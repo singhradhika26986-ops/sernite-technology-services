@@ -1,6 +1,7 @@
 import {services} from './catalog';
 
 const pages={
+ '/search':['Search','Search Sernite services, projects and articles.'],
  '/':['Technology Services','Explore Sernite technology services, projects and business solutions.'],
  '/about':['About Sernite','Learn about Sernite, its mission and approach to technology delivery.'],
  '/services':['Our Services','Explore web, mobile, cloud, design and business software services.'],

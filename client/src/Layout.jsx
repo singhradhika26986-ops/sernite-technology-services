@@ -20,7 +20,7 @@ export function Layout(){
  return <><a className="skip-link" href="#main-content">Skip to content</a><header className="header"><div className="wrap nav"><Link className="brand" to="/"><span className="mark">S</span>Sernite<span className="brand-dot">.</span></Link>
  <button className="menu" aria-expanded={open} onClick={()=>setOpen(!open)}>Menu</button>
  <nav onClick={()=>setOpen(false)} className={open?'links open':'links'} aria-label="Main navigation">
- {[['/about','About'],['/services','Services'],['/industries','Industries'],['/portfolio','Portfolio'],['/blog','Insights'],['/careers','Careers']].map(([to,label])=><NavLink key={to} to={to}>{label}</NavLink>)}
+ {[['/about','About'],['/services','Services'],['/industries','Industries'],['/portfolio','Portfolio'],['/blog','Insights'],['/careers','Careers'],['/search','Search']].map(([to,label])=><NavLink key={to} to={to}>{label}</NavLink>)}
  <Link className="button small" to="/quote">Request a quote ↗</Link></nav></div></header>
  <main id="main-content" tabIndex="-1"><Outlet/></main>
  <footer><div className="wrap footer-grid"><div><Link className="brand" to="/"><span className="mark">S</span>Sernite.</Link><p>Technology services for growing businesses.</p><CompanyContacts compact/></div>

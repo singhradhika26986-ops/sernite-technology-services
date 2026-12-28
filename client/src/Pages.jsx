@@ -48,6 +48,7 @@ export function Industries(){return <><Heading eyebrow="Sectors" title="Industri
 export function Work({mode}) {
  const data=useCollection('/projects'); const [query,setQuery]=useState(''); const [category,setCategory]=useState('');
  const source=data.items.length?data.items:concepts;
+ const extraConcepts=concepts.filter(c=>!source.some(p=>p.slug===c.slug));
  const categories=[...new Set(source.map(p=>p.category).filter(Boolean))].sort();
  const items=source.filter(p=>(!category||p.category===category)&&[p.title,p.summary,p.category,...(p.techStack||[])].join(' ').toLowerCase().includes(query.toLowerCase()));
  const isProjects=mode==='Our projects';
@@ -60,7 +61,7 @@ export function Work({mode}) {
  <label className="search">Category<select value={category} onChange={e=>setCategory(e.target.value)}><option value="">All categories</option>{categories.map(c=><option key={c}>{c}</option>)}</select></label></div>
  {data.loading?<p>Loading projects…</p>:items.length?<div className="grid">{items.map((p,i)=><Link className="card project" key={p.slug} to={(isProjects?'/projects/':'/case-studies/')+p.slug}>
  <ContentVisual src={p.coverImage} variant={i+1} label={p.title}/><div className="card-body"><span className="eyebrow">{p.category}{concepts.some(c=>c.slug===p.slug)?' · Illustrative concept':''}</span><h3>{p.title}</h3><p>{p.summary||p.description}</p><div className="chips">{(p.techStack||[]).map(t=><span key={t}>{t}</span>)}</div><span className="more">{isProjects?'View project':'View case study'} ↗</span></div></Link>)}</div>:<p>No projects match your filters.</p>}
- </Section><div className="wrap actions">{action('/portfolio','Portfolio')}{action('/case-studies','Case studies')}{action('/projects','Projects')}</div><CTA/></>;
+ </Section>{extraConcepts.length>0&&<Section title="Illustrative service concepts"><p>These examples describe possible approaches and are not completed client projects.</p><Projects items={extraConcepts}/></Section>}<div className="wrap actions">{action('/portfolio','Portfolio')}{action('/case-studies','Case studies')}{action('/projects','Projects')}</div><CTA/></>;
 }
 export function CaseDetail({projectView=false}) {
  const {slug}=useParams(); const data=useCollection('/projects'); const record=data.items.find(x=>x.slug===slug); const concept=concepts.find(x=>x.slug===slug); const p=record?{...concept,...record}:concept;
