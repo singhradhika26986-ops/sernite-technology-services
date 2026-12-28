@@ -6,14 +6,14 @@ const statuses={quote:['pending','contacted','quoted','closed'],contact:['new','
 const label=s=>s?s.replace(/-/g,' ').replace(/^\w/,c=>c.toUpperCase()):'Unknown';
 const date=s=>s?new Date(s).toLocaleString():'Date unavailable';
 
-export function InquiryWorkspace({records=null,onStatusChange}){
+export function InquiryWorkspace({records=null,onStatusChange,initialStatus="all"}){
  const [query,setQuery]=useState('');const [kind,setKind]=useState('all');
- const [status,setStatus]=useState('all');const [selected,setSelected]=useState('');
+ const [status,setStatus]=useState(initialStatus);const [selected,setSelected]=useState('');
  const [busy,setBusy]=useState(false);const [notice,setNotice]=useState('');
  const rows=records||[];
  const filtered=rows.filter(r=>(kind==='all'||r.kind===kind)&&(status==='all'||r.status===status)&&[r.name,r.email,r.subject,r.service,r.company].join(' ').toLowerCase().includes(query.trim().toLowerCase()));
  const item=rows.find(r=>r._id===selected);
- const options=[...new Set(rows.filter(r=>kind==='all'||r.kind===kind).map(r=>r.status).filter(Boolean))];
+ const options=[...new Set([...rows.filter(r=>kind==='all'||r.kind===kind).map(r=>r.status).filter(Boolean), ...(status==='all'?[]:[status])])];
  async function change(value){
   if(!item||!onStatusChange)return;
   setBusy(true);setNotice('');
@@ -43,18 +43,19 @@ export function DashboardSummary({mode,summary=null}){
  {!summary&&<p>Live counts are unavailable until account data is connected.</p>}</>;
 }
 
-export function AdminOverview({summary=null}){
+export function AdminOverview({summary=null,requestPath="/admin/inquiries"}){
  return <><Heading eyebrow="Workspace" title="Admin dashboard">Overview of website activity and business requests.</Heading>
  <Section title="Activity overview"><DashboardSummary mode="admin" summary={summary}/></Section>
- <Section title="Manage requests"><div className="card"><h3>Contact and quote inquiries</h3><p>Review request details and track their current status.</p><Link className="text-link" to="/admin/inquiries">Open inquiry workspace ↗</Link></div></Section></>;
+ <Section title="Manage requests"><div className="card"><h3>Contact and quote inquiries</h3><p>Review request details and track their current status.</p><Link className="text-link" to={requestPath}>Open inquiry workspace ↗</Link></div></Section></>;
 }
-export function InquiryPage({records=null,onStatusChange}){
+export function InquiryPage({records=null,onStatusChange,initialStatus="all",dashboardPath="/admin"}){
  return <><Heading eyebrow="Admin workspace" title="Manage contact inquiries">Review contact messages and quote requests.</Heading>
- <Section title="Request workspace"><InquiryWorkspace records={records} onStatusChange={onStatusChange}/><p><Link className="text-link" to="/admin">Back to dashboard</Link></p></Section></>;
+ <Section title="Request workspace"><InquiryWorkspace key={initialStatus} records={records} onStatusChange={onStatusChange} initialStatus={initialStatus}/><p><Link className="text-link" to={dashboardPath}>Back to dashboard</Link></p></Section></>;
 }
 export function UserOverview({profile=null,summary=null}){
  return <><Heading eyebrow="Account workspace" title="User dashboard">Your profile and activity overview.</Heading>
  <Section title="Profile"><div className="card">{profile?<><h3>{profile.name}</h3><p>{profile.email}</p></>:<p>Profile data is unavailable until the account workflow is connected.</p>}</div></Section>
  <Section title="Activity"><DashboardSummary mode="user" summary={summary}/><p><Link className="text-link" to="/contact">Contact the team ↗</Link></p></Section></>;
 }
+
 

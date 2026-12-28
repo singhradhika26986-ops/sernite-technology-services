@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { Heading, Section } from './Layout';
 import { AdminOverview, InquiryPage, UserOverview } from './BusinessWorkspace';
 
@@ -11,6 +11,10 @@ const initialRecords = [
 
 export default function DemoWorkspace() {
   const { view = 'user' } = useParams();
+  const [params] = useSearchParams();
+  const allowedStatuses = ['pending', 'new', 'in-review', 'resolved', 'contacted', 'quoted', 'closed'];
+  const requestedStatus = params.get('status');
+  const initialStatus = allowedStatuses.includes(requestedStatus) ? requestedStatus : 'all';
   const [records, setRecords] = useState(() => initialRecords.map(record => ({ ...record })));
   const selectedView = ['user', 'admin', 'inquiries'].includes(view) ? view : 'user';
   const userRecords = records.filter(record => record._id === 'demo-1');
@@ -42,8 +46,22 @@ export default function DemoWorkspace() {
       </Section>
       <Section title="Demo application history"><article className="card"><h3>Demo Frontend Engineer</h3><p>Example application · Under review</p></article></Section>
     </>}
-    {selectedView === 'admin' && <AdminOverview summary={summary}/>}
-    {selectedView === 'inquiries' && <InquiryPage records={records} onStatusChange={changeStatus}/>}
+    {selectedView === 'admin' && <>
+      <AdminOverview summary={summary} requestPath="/demo/workspace/inquiries"/>
+      <Section title="Requests by status">
+        <div className="grid">
+          {allowedStatuses.map(status => {
+            const count = records.filter(record => record.status === status).length;
+            return count ? <Link className="card" key={status} to={'/demo/workspace/inquiries?status=' + status}>
+              <span className="eyebrow">{status.replace(/-/g, ' ')}</span><h3>{count} request{count === 1 ? '' : 's'}</h3>
+              <span className="text-link">Review requests ↗</span>
+            </Link> : null;
+          })}
+        </div>
+      </Section>
+    </>}
+    {selectedView === 'inquiries' && <InquiryPage records={records} onStatusChange={changeStatus} initialStatus={initialStatus} dashboardPath="/demo/workspace/admin"/>}
   </>;
 }
+
 
