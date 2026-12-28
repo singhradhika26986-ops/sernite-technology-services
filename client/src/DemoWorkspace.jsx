@@ -38,13 +38,12 @@ export default function DemoWorkspace() {
       <button className="outline" type="button" onClick={() => setRecords(initialRecords.map(record => ({ ...record })))}>Reset demo records</button>
     </Section>
     {selectedView === 'user' && <>
-      <UserOverview profile={{ name: 'Demo Visitor A', email: 'visitor-a@example.com' }} summary={{ inquiries: userRecords.length, applications: 1 }}/>
-      <Section title="Recent demo inquiries">
-        {userRecords.map(record => <article className="card" key={record._id}>
-          <span className="eyebrow">{record.status}</span><h3>{record.service || record.subject}</h3><p>{record.details || record.message}</p>
-        </article>)}
-      </Section>
-      <Section title="Demo application history"><article className="card"><h3>Demo Frontend Engineer</h3><p>Example application · Under review</p></article></Section>
+      <UserOverview
+        profile={{ name: 'Demo Visitor A', email: 'visitor-a@example.com' }}
+        summary={{ inquiries: userRecords.length, applications: 1 }}
+        inquiries={userRecords}
+        applications={[{ _id: 'demo-application-1', title: 'Demo Frontend Engineer', status: 'under-review' }]}
+      />
     </>}
     {selectedView === 'admin' && <>
       <AdminOverview summary={summary} requestPath="/demo/workspace/inquiries"/>
@@ -63,5 +62,6 @@ export default function DemoWorkspace() {
     {selectedView === 'inquiries' && <InquiryPage records={records} onStatusChange={changeStatus} initialStatus={initialStatus} dashboardPath="/demo/workspace/admin"/>}
   </>;
 }
+
 
 

@@ -52,10 +52,23 @@ export function InquiryPage({records=null,onStatusChange,initialStatus="all",das
  return <><Heading eyebrow="Admin workspace" title="Manage contact inquiries">Review contact messages and quote requests.</Heading>
  <Section title="Request workspace"><InquiryWorkspace key={initialStatus} records={records} onStatusChange={onStatusChange} initialStatus={initialStatus}/><p><Link className="text-link" to={dashboardPath}>Back to dashboard</Link></p></Section></>;
 }
-export function UserOverview({profile=null,summary=null}){
+function ActivityHistory({title,items,emptyText}) {
+ return <Section title={title}>
+  {items===null?<p>History is currently unavailable.</p>:
+   items.length?<div className="grid">{items.map((item,index)=><article className="card" key={item._id||index}>
+    <span className="eyebrow">{label(item.status)}</span>
+    <h3>{item.title||item.service||item.subject||'Activity'}</h3>
+    {(item.details||item.message)&&<p>{item.details||item.message}</p>}
+    {item.createdAt&&<small>{date(item.createdAt)}</small>}
+   </article>)}</div>:<p>{emptyText}</p>}
+ </Section>;
+}
+export function UserOverview({profile=null,summary=null,inquiries=null,applications=null}){
  return <><Heading eyebrow="Account workspace" title="User dashboard">Your profile and activity overview.</Heading>
  <Section title="Profile"><div className="card">{profile?<><h3>{profile.name}</h3><p>{profile.email}</p></>:<p>Profile data is unavailable until the account workflow is connected.</p>}</div></Section>
- <Section title="Activity"><DashboardSummary mode="user" summary={summary}/><p><Link className="text-link" to="/contact">Contact the team ↗</Link></p></Section></>;
+ <Section title="Activity"><DashboardSummary mode="user" summary={summary}/><p><Link className="text-link" to="/contact">Contact the team ↗</Link></p></Section>
+ <ActivityHistory title="Inquiry history" items={inquiries} emptyText="No inquiries to show yet."/>
+ <ActivityHistory title="Application history" items={applications} emptyText="No applications to show yet."/>
+ </>;
 }
-
 
