@@ -7,3 +7,5 @@ with ZipFile(root/'sernite-hr-review.zip','w',ZIP_DEFLATED,compresslevel=6) as z
     for p in sorted((root/'screenshots'/'desktop').glob('*.png')):
         z.write(p,p.relative_to(root))
 print('Created docs/sernite-hr-review.zip')
+
+
