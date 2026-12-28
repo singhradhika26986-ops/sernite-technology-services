@@ -24,15 +24,15 @@ export function InquiryWorkspace({records=null,onStatusChange}){
  if(records===null)return <div className="card"><h3>Inquiry records unavailable</h3><p>The inquiry workspace is ready to display records when the account workflow supplies them.</p></div>;
  return <><div className="filter-bar">
  <label className="search">Search inquiries<input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Name, email or service"/></label>
- <label className="search">Request type<select value={kind} onChange={e=>{setKind(e.target.value);setStatus('all')}}><option value="all">All requests</option><option value="quote">Quotes</option><option value="contact">Contacts</option></select></label>
- <label className="search">Status<select value={status} onChange={e=>setStatus(e.target.value)}><option value="all">All statuses</option>{options.map(s=><option key={s} value={s}>{label(s)}</option>)}</select></label></div>
+ <label className="search">Request type<select aria-label="Request type" value={kind} onChange={e=>{setKind(e.target.value);setStatus('all')}}><option value="all">All requests</option><option value="quote">Quotes</option><option value="contact">Contacts</option></select></label>
+ <label className="search">Status<select aria-label="Filter by status" value={status} onChange={e=>setStatus(e.target.value)}><option value="all">All statuses</option>{options.map(s=><option key={s} value={s}>{label(s)}</option>)}</select></label></div>
  <p aria-live="polite">{filtered.length} requests</p>
  <div className="split"><div className="record-list">{filtered.length?filtered.map(r=><button type="button" className={'record-row '+(selected===r._id?'selected':'')} key={r._id} onClick={()=>{setSelected(r._id);setNotice('')}}>
  <strong>{r.subject||r.service||'Inquiry'}</strong><span>{r.name} · {label(r.status)}</span><small>{date(r.createdAt)}</small></button>):<p>No matching requests.</p>}</div>
  {item?<article className="card"><span className="eyebrow">{label(item.kind)}</span><h3>{item.subject||item.service||'Inquiry'}</h3>
  <p>{item.name} · {item.email}</p>{item.company&&<p>{item.company}</p>}{item.phone&&<p>{item.phone}</p>}
  <p>Submitted {date(item.createdAt)}</p><p className="record-message">{item.message||item.details}</p>
- <label className="search">Status<select value={item.status} disabled={busy||!onStatusChange} onChange={e=>change(e.target.value)}>{(statuses[item.kind]||[item.status]).map(s=><option key={s} value={s}>{label(s)}</option>)}</select></label>
+ <label className="search">Status<select aria-label="Update request status" value={item.status} disabled={busy||!onStatusChange} onChange={e=>change(e.target.value)}>{(statuses[item.kind]||[item.status]).map(s=><option key={s} value={s}>{label(s)}</option>)}</select></label>
  {notice&&<p role="status">{notice}</p>}</article>:<div className="card"><p>Select a request to view its details.</p></div>}</div></>;
 }
 
@@ -57,3 +57,4 @@ export function UserOverview({profile=null,summary=null}){
  <Section title="Profile"><div className="card">{profile?<><h3>{profile.name}</h3><p>{profile.email}</p></>:<p>Profile data is unavailable until the account workflow is connected.</p>}</div></Section>
  <Section title="Activity"><DashboardSummary mode="user" summary={summary}/><p><Link className="text-link" to="/contact">Contact the team ↗</Link></p></Section></>;
 }
+
