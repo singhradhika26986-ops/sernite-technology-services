@@ -15,6 +15,7 @@ router.use("/admin", adminRoutes);
 router.use("/contacts", contactRoutes);
 router.use("/inquiries", inquiryRoutes);
 router.use("/blogs", blogRoutes);
+router.use("/articles", require("./articleRoutes"));
 router.use("/projects", projectRoutes);
 router.use("/testimonials", testimonialRoutes);
 router.use("/careers", careerRoutes);

@@ -13,8 +13,8 @@
     "title": "About Us",
     "route": "/about",
     "status": "Partial",
-    "done": "Company overview, mission, vision, values and delivery approach written and linked to services and contact.",
-    "next": "Confirm company history and positioning with the client.",
+    "done": "Company overview, history, mission, vision and values can load from the published company profile.",
+    "next": "Supply approved company information.",
     "image": "02-about.png"
   },
   {
@@ -175,8 +175,8 @@
     "title": "Careers",
     "route": "/careers",
     "status": "Partial",
-    "done": "Open roles load from MongoDB. The application form accepts a resume link and persists submissions. The preview role is illustrative.",
-    "next": "Provide real vacancies and complete application management. File upload is not included in the current form.",
+    "done": "Open roles can be searched and filtered by department. Applications accept a resume link and show confirmation.",
+    "next": "Provide actual vacancies and complete the administrative application workflow.",
     "image": "20-careers.png"
   },
   {
@@ -193,8 +193,8 @@
     "title": "Blog Details",
     "route": "/blog/planning-a-web-platform",
     "status": "Partial",
-    "done": "Article view renders full content, available cover image, byline, date and related posts.",
-    "next": "Supply approved article metadata and images.",
+    "done": "The article is loaded by slug from the published article API. Related articles prioritize shared topics.",
+    "next": "Provide approved author attribution and imagery.",
     "image": "22-blog-planning-a-web-platform.png"
   },
   {

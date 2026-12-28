@@ -4,7 +4,7 @@ The public site renders approved information from the database. These collection
 
 ## Company profile
 
-The company API returns the most recently updated published CompanyProfile. Fields: displayName, email, phone, address, socialLinks (an array of label and url), published. Supply only contact channels and social URLs approved by Sernite.
+The company API returns the most recently updated published CompanyProfile. Fields: displayName, overview, history, mission, vision, values, email, phone, address, socialLinks (an array of label and url), published. Supply only contact channels and social URLs approved by Sernite.
 
 ## Team
 

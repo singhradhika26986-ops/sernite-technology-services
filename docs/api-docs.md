@@ -10,6 +10,9 @@ Responses normally contain `success`, `message` and, where applicable, `data`. V
 | --- | --- | --- |
 | GET | /health | API health response outside the /api prefix |
 | GET | /blogs | Published articles |
+| GET | /articles/:slug | Published article by slug |
+| GET | /team | Published team profiles |
+| GET | /company | Published company profile |
 | GET | /projects | Published projects |
 | GET | /testimonials | Approved testimonials |
 | GET | /careers | Open job listings |

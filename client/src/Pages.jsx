@@ -1,5 +1,6 @@
 import React, {useState} from 'react';
 import ProjectVisual from './ProjectVisual';
+import {useArticle} from './useArticle';
 import {Link,useParams} from 'react-router-dom';
 import {services} from './catalog';
 import {detail,relatedServices,relatedProjects} from './serviceDetail';
@@ -32,8 +33,8 @@ export function Home(){
  <Section title="Client perspectives" kicker="Testimonials" action={action('/testimonials','View testimonials')}>{testimonials.items.length?<TestimonialCards items={testimonials.items}/>:<p>Approved client feedback will appear here when published.</p>}</Section>
  <Section title="Latest insights" kicker="Journal" action={action('/blog','Read the journal')}>{blogs.items.length?<BlogCards items={blogs.items.slice(0,3)}/>:<p>Visit the journal for published insights.</p>}</Section><CTA/></>;
 }
-export function About(){return <><Heading eyebrow="Company" title="About Sernite">Technology services shaped around the people and businesses using them.</Heading>
- <Section title="Our mission" kicker="Who we are"><p className="lead">Sernite helps startups, growing businesses and enterprises plan and build useful digital systems.</p><div className="grid">{[['Mission','Turn business needs into practical digital experiences.'],['Vision','Help organizations evolve through thoughtful technology.'],['Values','Listen carefully, communicate clearly and take ownership of delivery.']].map(([t,d])=><article className="card" key={t}><h3>{t}</h3><p>{d}</p></article>)}</div></Section>
+export function About(){const {items}=useCollection('/company');const company=items[0];return <><Heading eyebrow="Company" title="About Sernite">Technology services shaped around the people and businesses using them.</Heading>
+ <Section title="Our mission" kicker="Who we are"><p className="lead">{company?.overview||'Sernite helps startups, growing businesses and enterprises plan and build useful digital systems.'}</p>{company?.history&&<p>{company.history}</p>}<div className="grid">{[['Mission',company?.mission||'Turn business needs into practical digital experiences.'],['Vision',company?.vision||'Help organizations evolve through thoughtful technology.'],['Values',company?.values?.join(' · ')||'Listen carefully, communicate clearly and take ownership of delivery.']].map(([t,d])=><article className="card" key={t}><h3>{t}</h3><p>{d}</p></article>)}</div></Section>
  <Section title="How we work"><p className="lead">Discovery aligns goals and constraints. Design makes the proposed experience tangible. Engineering and review cycles turn that plan into a maintainable product.</p><div className="actions">{action('/services','Our services')}{action('/portfolio','Our portfolio')}{action('/contact','Contact us')}</div></Section><CTA/></>}
 export function Services(){return <><Heading eyebrow="Capabilities" title="Our services">Explore technology solutions from initial design through delivery and support.</Heading><Section title="Find your service"><ServiceCards/></Section><CTA/></>}
 export function ServiceDetail(){const {slug}=useParams();const s=services.find(x=>x.slug===slug);if(!s)return <Missing/>;
@@ -60,7 +61,7 @@ export function Work({mode}) {
  </Section><div className="wrap actions">{action('/portfolio','Portfolio')}{action('/case-studies','Case studies')}{action('/projects','Projects')}</div><CTA/></>;
 }
 export function CaseDetail({projectView=false}) {
- const {slug}=useParams(); const data=useCollection('/projects'); const p=data.items.find(x=>x.slug===slug)||concepts.find(x=>x.slug===slug);
+ const {slug}=useParams(); const data=useCollection('/projects'); const record=data.items.find(x=>x.slug===slug); const concept=concepts.find(x=>x.slug===slug); const p=record?{...concept,...record}:concept;
  if(!p)return data.loading?<p className="wrap">Loading…</p>:<Missing/>;
  const service=p.service||concepts.find(c=>c.slug===p.slug)?.service;
  const illustrative=concepts.some(c=>c.slug===p.slug);
@@ -83,10 +84,17 @@ export function Blog(){const data=useCollection('/blogs');const [q,setQ]=useStat
  return <><Heading eyebrow="Journal" title="Insights & updates">Ideas on building and operating digital products.</Heading><Section title="Articles"><div className="filter-bar"><label className="search">Search articles<input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search by title or topic"/></label>
  <label className="search">Topic<select value={topic} onChange={e=>setTopic(e.target.value)}><option value="">All topics</option>{topics.map(t=><option key={t}>{t}</option>)}</select></label></div>
  {data.loading?<p>Loading…</p>:data.error?<p className="notice">{data.error}</p>:items.length?<BlogCards items={items}/>:<p>No matching articles yet.</p>}</Section><CTA/></>}
-export function BlogDetail(){const {slug}=useParams();const data=useCollection('/blogs');const b=data.items.find(x=>x.slug===slug);if(!b)return data.loading?<p className="wrap">Loading…</p>:<Missing/>;
- return <><Heading eyebrow={b.tags?.[0]||'Insights'} title={b.title}>{b.excerpt}</Heading><Section title="Article"><div className="prose"><p className="byline">{[b.authorName,b.publishedAt?new Date(b.publishedAt).toLocaleDateString():null].filter(Boolean).join(' · ')}</p>{b.coverImage&&<ContentVisual src={b.coverImage} label={b.title}/>}
- {String(b.content).split(/\n+/).map((p,i)=><p key={i}>{p}</p>)}{action('/blog','Back to insights')}</div></Section>{data.items.some(x=>x.slug!==slug)&&<Section title="Related articles"><BlogCards items={data.items.filter(x=>x.slug!==slug).slice(0,3)}/></Section>}</>}
-export function TestimonialCards({items}){return <div className="grid">{items.map(t=><article className="card" key={t._id}><p className="quote">“{t.quote}”</p><h3>{t.authorName}</h3><p>{[t.role,t.company].filter(Boolean).join(' · ')}</p></article>)}</div>}
+export function BlogDetail(){
+ const {slug}=useParams(); const selected=useArticle(slug); const list=useCollection('/blogs'); const b=selected.article;
+ if(selected.loading)return <p className="wrap">Loading article…</p>;
+ if(!b)return <div className="wrap section"><h1>Article unavailable</h1><p>{selected.error}</p>{action('/blog','Back to insights')}</div>;
+ const related=list.items.filter(x=>x.slug!==slug).sort((a,c)=>Number((c.tags||[]).some(t=>(b.tags||[]).includes(t)))-Number((a.tags||[]).some(t=>(b.tags||[]).includes(t)))).slice(0,3);
+ return <><Heading eyebrow={b.tags?.[0]||'Insights'} title={b.title}>{b.excerpt}</Heading><Section title="Article"><div className="prose"><p className="byline">{[b.authorName,b.publishedAt?new Date(b.publishedAt).toLocaleDateString():null].filter(Boolean).join(' · ')}</p>
+ {b.coverImage&&<ContentVisual src={b.coverImage} label={b.title}/>}
+ {String(b.content||'').split(/\n+/).map((p,i)=><p key={i}>{p}</p>)}{action('/blog','Back to insights')}</div></Section>
+ {!!related.length&&<Section title="Related articles"><BlogCards items={related}/></Section>}</>;
+}
+export function TestimonialCards({items}){return <div className="grid">{items.map(t=><article className="card" key={t._id}><p className="quote">“{t.quote}”</p>{t.photograph&&<ContentVisual src={t.photograph} label={t.authorName}/>}<h3>{t.authorName}</h3><p>{[t.role,t.company].filter(Boolean).join(' · ')}</p></article>)}</div>}
 export function Testimonials(){const data=useCollection('/testimonials');return <><Heading eyebrow="Client feedback" title="Testimonials">Perspectives shared by clients and approved for publication.</Heading><Section title="Client perspectives">{data.loading?<p>Loading…</p>:data.error?<p className="notice">{data.error}</p>:data.items.length?<TestimonialCards items={data.items}/>:<p>No approved testimonials have been published yet.</p>}</Section><CTA/></>}
 export function Team(){const data=useCollection('/team');return <><Heading eyebrow="Company" title="Our team">Meet the people and disciplines behind Sernite’s collaborative delivery approach.</Heading>
  <Section title="Team profiles">{data.loading?<p>Loading profiles…</p>:data.items.length?<div className="grid">{data.items.map((m,i)=><article className="card project" key={m._id}><ContentVisual src={m.photograph} variant={i} label={m.name}/><div className="card-body"><span className="eyebrow">{m.role}</span><h3>{m.name}</h3><p>{m.introduction}</p><div className="chips">{(m.expertise||[]).map(x=><span key={x}>{x}</span>)}</div></div></article>)}</div>:<p>{data.error?'Team profiles are temporarily unavailable.':'Individual profiles will appear when approved for publication.'}</p>}</Section>

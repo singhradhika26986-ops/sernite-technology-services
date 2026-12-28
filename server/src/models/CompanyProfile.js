@@ -5,6 +5,11 @@ const companyProfileSchema = new mongoose.Schema({
   email: { type: String, default: "" },
   phone: { type: String, default: "" },
   address: { type: String, default: "" },
+  overview: { type: String, default: "" },
+  history: { type: String, default: "" },
+  mission: { type: String, default: "" },
+  vision: { type: String, default: "" },
+  values: [{ type: String, trim: true }],
   socialLinks: [{
     _id: false,
     label: { type: String, required: true },
