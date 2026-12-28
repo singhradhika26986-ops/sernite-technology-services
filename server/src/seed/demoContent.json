@@ -1,0 +1,190 @@
+{
+  "companyprofiles": [
+    {
+      "displayName": "Sernite Demo",
+      "email": "hello@example.com",
+      "overview": "Demo profile for the Sernite website preview. Our sample team explores web, mobile and cloud solutions for growing businesses.",
+      "history": "This fictional company profile is provided for website testing.",
+      "mission": "Make everyday business tools easier to use.",
+      "vision": "Help teams work together through approachable digital products.",
+      "values": [
+        "Clarity",
+        "Collaboration",
+        "Continuous improvement"
+      ],
+      "socialLinks": [],
+      "published": true
+    }
+  ],
+  "teammembers": [
+    {
+      "name": "Demo Team Member A",
+      "role": "Product Designer",
+      "introduction": "Sample profile for reviewing the design and discovery sections.",
+      "expertise": [
+        "UX research",
+        "Prototyping"
+      ],
+      "displayOrder": 1,
+      "published": true
+    },
+    {
+      "name": "Demo Team Member B",
+      "role": "Software Engineer",
+      "introduction": "Sample profile for reviewing the engineering team section.",
+      "expertise": [
+        "React",
+        "Node.js"
+      ],
+      "displayOrder": 2,
+      "published": true
+    }
+  ],
+  "projects": [
+    {
+      "slug": "demo-retail-workspace",
+      "title": "Demo Retail Workspace",
+      "client": "Example Retail",
+      "category": "E-commerce",
+      "summary": "Fictional storefront and order overview for portfolio testing.",
+      "description": "A sample retail platform with product browsing and order management.",
+      "techStack": [
+        "React",
+        "Node.js",
+        "MongoDB"
+      ],
+      "challenge": "Organize products and orders in one place.",
+      "approach": "Design a searchable catalogue and a simple order screen.",
+      "deliverables": [
+        "Catalogue",
+        "Order dashboard"
+      ],
+      "outcomes": "Illustrative outcome for layout testing.",
+      "service": "Web Development",
+      "status": "published"
+    },
+    {
+      "slug": "demo-care-scheduler",
+      "title": "Demo Care Scheduler",
+      "client": "Example Care",
+      "category": "Mobile",
+      "summary": "Fictional appointment scheduling app.",
+      "description": "A sample mobile experience for viewing and managing appointments.",
+      "techStack": [
+        "React Native",
+        "Node.js"
+      ],
+      "challenge": "Simplify appointment discovery.",
+      "approach": "Prototype a short booking flow.",
+      "deliverables": [
+        "Mobile booking",
+        "Schedule view"
+      ],
+      "outcomes": "Illustrative booking experience.",
+      "service": "Mobile App Development",
+      "status": "published"
+    },
+    {
+      "slug": "demo-analytics-board",
+      "title": "Demo Analytics Board",
+      "client": "Example Analytics",
+      "category": "Business software",
+      "summary": "Fictional reporting dashboard for operations teams.",
+      "description": "A sample dashboard showing operational trends and reports.",
+      "techStack": [
+        "React",
+        "Express"
+      ],
+      "challenge": "Bring reports into one view.",
+      "approach": "Organize charts by common business questions.",
+      "deliverables": [
+        "Reports",
+        "Dashboard"
+      ],
+      "outcomes": "Illustrative reporting workflow.",
+      "service": "Software Development",
+      "status": "published"
+    }
+  ],
+  "blogs": [
+    {
+      "slug": "demo-planning-a-website",
+      "title": "Demo: Planning a business website",
+      "excerpt": "A sample article about choosing the right pages.",
+      "content": "This demo article introduces a simple website planning process.\n\nStart by listing the questions visitors ask. Group related information into pages and review the navigation with a colleague.",
+      "tags": [
+        "Web"
+      ],
+      "authorName": "Sernite Demo Editorial",
+      "isPublished": true
+    },
+    {
+      "slug": "demo-mobile-experience",
+      "title": "Demo: Designing a mobile experience",
+      "excerpt": "A sample look at smaller-screen layouts.",
+      "content": "A mobile layout needs clear priorities. Begin with the tasks people perform most often.\n\nReview the screens at different widths and make sure forms remain easy to complete.",
+      "tags": [
+        "Mobile"
+      ],
+      "authorName": "Sernite Demo Editorial",
+      "isPublished": true
+    },
+    {
+      "slug": "demo-cloud-basics",
+      "title": "Demo: Getting started with cloud planning",
+      "excerpt": "A sample introduction to planning application hosting.",
+      "content": "List the components of an application and identify what each one needs to run.\n\nCompare hosting options against expected usage and document the steps needed for a release.",
+      "tags": [
+        "Cloud"
+      ],
+      "authorName": "Sernite Demo Editorial",
+      "isPublished": true
+    }
+  ],
+  "testimonials": [
+    {
+      "authorName": "Demo Reviewer A",
+      "role": "Example stakeholder",
+      "company": "Example Company",
+      "quote": "Fictional testimonial for previewing the testimonial layout.",
+      "rating": 5,
+      "isApproved": true
+    },
+    {
+      "authorName": "Demo Reviewer B",
+      "role": "Example stakeholder",
+      "company": "Example Studio",
+      "quote": "Sample feedback created only for website testing.",
+      "rating": 4,
+      "isApproved": true
+    }
+  ],
+  "careers": [
+    {
+      "title": "Demo Frontend Engineer",
+      "department": "Engineering",
+      "location": "Remote example",
+      "employmentType": "Full-time",
+      "description": "Fictional role for testing the careers page. This is not an actual vacancy.",
+      "requirements": [
+        "React fundamentals",
+        "Responsive layout experience"
+      ],
+      "applyEmail": "careers@example.com",
+      "isOpen": true
+    },
+    {
+      "title": "Demo Product Designer",
+      "department": "Design",
+      "location": "Remote example",
+      "employmentType": "Full-time",
+      "description": "Fictional role for testing the careers page. This is not an actual vacancy.",
+      "requirements": [
+        "Prototyping",
+        "Interface design"
+      ],
+      "applyEmail": "careers@example.com",
+      "isOpen": true
+    }
+  ]
+}

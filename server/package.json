@@ -9,7 +9,8 @@
     "test": "node --test tests/business.test.cjs",
     "preview": "node scripts/run-preview.cjs",
     "start:website": "node scripts/serve-website.cjs",
-    "test:website": "node --test tests/website.test.cjs"
+    "test:website": "node --test tests/website.test.cjs",
+    "seed:demo": "node src/seed/seedDemoContent.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
