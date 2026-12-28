@@ -30,5 +30,8 @@ export const relatedProjects = {
  'android-development':'mobile-learning',
  'ios-development':'mobile-learning',
  'ecommerce-development':'retail-commerce-hub',
- 'crm-erp-development':'operations-workspace'
+ 'crm-erp-development':'operations-workspace',
+ 'cloud-computing':'cloud-platform-plan',
+ 'ai-machine-learning':'document-workflow-assistant',
+ 'ui-ux-design':'service-journey-design'
 };

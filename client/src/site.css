@@ -24,3 +24,13 @@
 .social-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
 .compact-contacts{font-size:14px;color:#c4cde1}
 @media(max-width:650px){.filter-bar{align-items:stretch;flex-direction:column}.filter-bar .search{width:100%}}
+
+.page-trail{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:16px 0;font-size:14px;color:var(--muted)}
+.page-trail a,.skip-link{text-decoration:underline;text-underline-offset:3px;color:var(--accent)}
+.page-trail [aria-current]{font-weight:650;color:var(--ink)}
+.skip-link{position:fixed;left:12px;top:8px;z-index:10;background:white;padding:10px 16px;transform:translateY(-150%);border-radius:8px}
+.skip-link:focus{transform:translateY(0)}
+main:focus{outline:none}
+.prose .actions{margin-top:20px}
+
+.field-hint{color:var(--muted);font-weight:400;line-height:1.4}

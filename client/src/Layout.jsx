@@ -2,20 +2,27 @@ import React, {useState} from 'react';
 import {Link, NavLink, Outlet, useLocation} from 'react-router-dom';
 import {services} from './catalog';
 import CompanyContacts from './CompanyContacts';
+import {pageMetadata} from './pageMetadata';
 const year = new Date().getFullYear();
 export function Art({variant=0}) {
  return <div className={'art art-'+(variant%4)} aria-hidden="true"><div className="orb"><i/><i/><i/><i/><i/><i/><i/></div></div>;
 }
 export function Layout(){
  const [open,setOpen]=useState(false);
- const {pathname}=useLocation();
- React.useEffect(()=>{window.scrollTo(0,0)},[pathname]);
- return <><header className="header"><div className="wrap nav"><Link className="brand" to="/"><span className="mark">S</span>Sernite<span className="brand-dot">.</span></Link>
+ const {pathname,hash}=useLocation();
+ React.useEffect(()=>{
+  if(hash){document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView();}else{window.scrollTo(0,0);}
+  const [title,description]=pageMetadata(pathname);
+  document.title=title+' | Sernite';
+  const meta=document.querySelector('meta[name="description"]');
+  if(meta)meta.setAttribute('content',description);
+ },[pathname,hash]);
+ return <><a className="skip-link" href="#main-content">Skip to content</a><header className="header"><div className="wrap nav"><Link className="brand" to="/"><span className="mark">S</span>Sernite<span className="brand-dot">.</span></Link>
  <button className="menu" aria-expanded={open} onClick={()=>setOpen(!open)}>Menu</button>
  <nav onClick={()=>setOpen(false)} className={open?'links open':'links'} aria-label="Main navigation">
  {[['/about','About'],['/services','Services'],['/industries','Industries'],['/portfolio','Portfolio'],['/blog','Insights'],['/careers','Careers']].map(([to,label])=><NavLink key={to} to={to}>{label}</NavLink>)}
  <Link className="button small" to="/quote">Request a quote ↗</Link></nav></div></header>
- <main><Outlet/></main>
+ <main id="main-content" tabIndex="-1"><Outlet/></main>
  <footer><div className="wrap footer-grid"><div><Link className="brand" to="/"><span className="mark">S</span>Sernite.</Link><p>Technology services for growing businesses.</p><CompanyContacts compact/></div>
  <div><h3>Explore</h3>{[['/about','About us'],['/services','Services'],['/portfolio','Portfolio'],['/team','Our team']].map(([p,l])=><Link key={p} to={p}>{l}</Link>)}</div>
  <div><h3>Connect</h3>{[['/contact','Contact'],['/quote','Request a quote'],['/faq','FAQs'],['/login','Account']].map(([p,l])=><Link key={p} to={p}>{l}</Link>)}</div></div><div className="wrap copyright">© {year} Sernite · Technology Services</div></footer></>;
