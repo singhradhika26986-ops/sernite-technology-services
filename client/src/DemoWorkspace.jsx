@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { Heading, Section } from './Layout';
 import { AdminOverview, InquiryPage, UserOverview } from './BusinessWorkspace';
+import ContentWorkspace from './ContentWorkspace';
+import demoContent from '../../server/src/seed/demoContent.json';
 
 const initialRecords = [
   { _id: 'demo-1', kind: 'quote', name: 'Demo Visitor A', email: 'visitor-a@example.com', company: 'Example Studio', service: 'Web Development', details: 'A sample website redesign request.', status: 'pending', createdAt: '2026-12-20T10:00:00Z' },
@@ -16,7 +18,12 @@ export default function DemoWorkspace() {
   const requestedStatus = params.get('status');
   const initialStatus = allowedStatuses.includes(requestedStatus) ? requestedStatus : 'all';
   const [records, setRecords] = useState(() => initialRecords.map(record => ({ ...record })));
-  const selectedView = ['user', 'admin', 'inquiries'].includes(view) ? view : 'user';
+  const [content, setContent] = useState(() => Object.fromEntries(
+    ['blogs', 'projects', 'testimonials', 'careers'].map(key => [
+      key, (demoContent[key] || []).map((item, index) => ({ ...item, _id: key + '-' + index }))
+    ])
+  ));
+  const selectedView = ['user', 'admin', 'inquiries', 'content'].includes(view) ? view : 'user';
   const userRecords = records.filter(record => record._id === 'demo-1');
   const summary = {
     users: 3,
@@ -27,11 +34,24 @@ export default function DemoWorkspace() {
   async function changeStatus(id, status) {
     setRecords(previous => previous.map(record => record._id === id ? { ...record, status } : record));
   }
+  async function saveContent(collection, item) {
+    setContent(previous => {
+      const id = item._id || 'demo-' + Date.now();
+      const exists = previous[collection].some(record => record._id === id);
+      const updated = { ...item, _id: id };
+      return { ...previous, [collection]: exists
+        ? previous[collection].map(record => record._id === id ? updated : record)
+        : [...previous[collection], updated] };
+    });
+  }
+  async function deleteContent(collection, id) {
+    setContent(previous => ({ ...previous, [collection]: previous[collection].filter(record => record._id !== id) }));
+  }
   return <>
     <Heading eyebrow="Website preview" title="Demo workspace">Fictional records for reviewing the dashboard layouts. Changes last until this page is refreshed.</Heading>
     <Section title="Preview navigation">
       <div className="chips">
-        {[['user', 'User dashboard'], ['admin', 'Admin dashboard'], ['inquiries', 'Inquiry management']].map(([path, title]) =>
+        {[['user', 'User dashboard'], ['admin', 'Admin dashboard'], ['inquiries', 'Inquiry management'], ['content', 'Content management']].map(([path, title]) =>
           <Link key={path} aria-current={selectedView === path ? 'page' : undefined} to={'/demo/workspace/' + path}>{title}</Link>)}
       </div>
       <p className="notice">Demo only. These records do not represent real users or submissions.</p>
@@ -59,6 +79,7 @@ export default function DemoWorkspace() {
         </div>
       </Section>
     </>}
+    {selectedView === 'content' && <ContentWorkspace collections={content} onSave={saveContent} onDelete={deleteContent}/>}
     {selectedView === 'inquiries' && <InquiryPage records={records} onStatusChange={changeStatus} initialStatus={initialStatus} dashboardPath="/demo/workspace/admin"/>}
   </>;
 }

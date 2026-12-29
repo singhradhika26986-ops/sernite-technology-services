@@ -6,11 +6,17 @@ const { sendSuccess, sendError } = require("../utils/apiResponse");
 const registerUser = async (req, res, next) => {
   try {
     const { name, email, password } = req.body;
-    if (!name || !email || !password) {
+    if (![name, email, password].every((v) => typeof v === "string" && v.trim())) {
       return sendError(res, 400, "Name, email, and password are required");
     }
+    if (name.length > 100 || email.length > 250 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return sendError(res, 400, "Enter a valid name and email address");
+    }
+    if (password.length < 8 || password.length > 72 || !/[a-z]/i.test(password) || !/\d/.test(password)) {
+      return sendError(res, 400, "Password needs 8 to 72 characters with a letter and a number");
+    }
 
-    const exists = await User.findOne({ email: email.toLowerCase() });
+    const exists = await User.findOne({ email: email.trim().toLowerCase() });
     if (exists) return sendError(res, 409, "Email already registered");
 
     const user = await User.create({ name, email, password });
@@ -28,8 +34,8 @@ const registerUser = async (req, res, next) => {
 const loginUser = async (req, res, next) => {
   try {
     const { email, password } = req.body;
-    const user = await User.findOne({ email: email?.toLowerCase() }).select("+password");
-    if (!user || !(await user.matchPassword(password || ""))) {
+    const user = await User.findOne({ email: String(email || "").trim().toLowerCase() }).select("+password");
+    if (!user || !(await user.matchPassword(String(password || "")))) {
       return sendError(res, 401, "Invalid credentials");
     }
     if (!user.isActive) return sendError(res, 403, "Account is inactive");
@@ -47,8 +53,8 @@ const loginUser = async (req, res, next) => {
 const loginAdmin = async (req, res, next) => {
   try {
     const { email, password } = req.body;
-    const admin = await Admin.findOne({ email: email?.toLowerCase() }).select("+password");
-    if (!admin || !(await admin.matchPassword(password || ""))) {
+    const admin = await Admin.findOne({ email: String(email || "").trim().toLowerCase() }).select("+password");
+    if (!admin || !(await admin.matchPassword(String(password || "")))) {
       return sendError(res, 401, "Invalid admin credentials");
     }
 

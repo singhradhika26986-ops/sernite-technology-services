@@ -1,0 +1,187 @@
+{
+  "source": "http://127.0.0.1:5011",
+  "capturedAt": "2026-12-29T06:17:49.767Z",
+  "note": "Local preview with fictional data. Account and administration workflows remain incomplete.",
+  "pages": [
+    {
+      "number": 1,
+      "route": "/",
+      "status": 200,
+      "heading": "Build what’s next."
+    },
+    {
+      "number": 2,
+      "route": "/about",
+      "status": 200,
+      "heading": "About Sernite"
+    },
+    {
+      "number": 3,
+      "route": "/services",
+      "status": 200,
+      "heading": "Our services"
+    },
+    {
+      "number": 4,
+      "route": "/industries",
+      "status": 200,
+      "heading": "Industries we serve"
+    },
+    {
+      "number": 5,
+      "route": "/contact",
+      "status": 200,
+      "heading": "Contact us"
+    },
+    {
+      "number": 6,
+      "route": "/services/web-development",
+      "status": 200,
+      "heading": "Web Development"
+    },
+    {
+      "number": 7,
+      "route": "/services/software-development",
+      "status": 200,
+      "heading": "Software Development"
+    },
+    {
+      "number": 8,
+      "route": "/services/mobile-development",
+      "status": 200,
+      "heading": "Mobile App Development"
+    },
+    {
+      "number": 9,
+      "route": "/services/android-development",
+      "status": 200,
+      "heading": "Android App Development"
+    },
+    {
+      "number": 10,
+      "route": "/services/ios-development",
+      "status": 200,
+      "heading": "iOS App Development"
+    },
+    {
+      "number": 11,
+      "route": "/services/cloud-computing",
+      "status": 200,
+      "heading": "Cloud Computing"
+    },
+    {
+      "number": 12,
+      "route": "/services/ai-machine-learning",
+      "status": 200,
+      "heading": "AI & Machine Learning"
+    },
+    {
+      "number": 13,
+      "route": "/services/ui-ux-design",
+      "status": 200,
+      "heading": "UI/UX Design"
+    },
+    {
+      "number": 14,
+      "route": "/services/ecommerce-development",
+      "status": 200,
+      "heading": "E-commerce Development"
+    },
+    {
+      "number": 15,
+      "route": "/services/crm-erp-development",
+      "status": 200,
+      "heading": "Custom CRM & ERP"
+    },
+    {
+      "number": 16,
+      "route": "/portfolio",
+      "status": 200,
+      "heading": "Our portfolio"
+    },
+    {
+      "number": 17,
+      "route": "/case-studies",
+      "status": 200,
+      "heading": "Case studies"
+    },
+    {
+      "number": 18,
+      "route": "/projects",
+      "status": 200,
+      "heading": "Our projects"
+    },
+    {
+      "number": 19,
+      "route": "/team",
+      "status": 200,
+      "heading": "Our team"
+    },
+    {
+      "number": 20,
+      "route": "/careers",
+      "status": 200,
+      "heading": "Work with Sernite"
+    },
+    {
+      "number": 21,
+      "route": "/blog",
+      "status": 200,
+      "heading": "Insights & updates"
+    },
+    {
+      "number": 22,
+      "route": "/blog/planning-a-web-platform",
+      "status": 200,
+      "heading": "Planning a web platform around user journeys"
+    },
+    {
+      "number": 23,
+      "route": "/testimonials",
+      "status": 200,
+      "heading": "Testimonials"
+    },
+    {
+      "number": 24,
+      "route": "/faq",
+      "status": 200,
+      "heading": "Frequently asked questions"
+    },
+    {
+      "number": 25,
+      "route": "/quote",
+      "status": 200,
+      "heading": "Request a quote"
+    },
+    {
+      "number": 26,
+      "route": "/register",
+      "status": 200,
+      "heading": "User registration"
+    },
+    {
+      "number": 27,
+      "route": "/login",
+      "status": 200,
+      "heading": "User login"
+    },
+    {
+      "number": 28,
+      "route": "/dashboard",
+      "status": 200,
+      "heading": "User dashboard"
+    },
+    {
+      "number": 29,
+      "route": "/admin",
+      "status": 200,
+      "heading": "Admin dashboard"
+    },
+    {
+      "number": 30,
+      "route": "/admin/inquiries",
+      "status": 200,
+      "heading": "Manage contact inquiries"
+    }
+  ]
+}

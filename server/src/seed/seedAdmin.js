@@ -6,7 +6,8 @@ const seedAdmin = async () => {
   await connectDB();
 
   const email = process.env.SEED_ADMIN_EMAIL || "admin@sernite.local";
-  const password = process.env.SEED_ADMIN_PASSWORD || "Admin@12345";
+  const password = process.env.SEED_ADMIN_PASSWORD;
+  if (!password || password.length < 8) throw new Error("Set SEED_ADMIN_PASSWORD (at least 8 characters)");
 
   const existing = await Admin.findOne({ email });
   if (existing) {

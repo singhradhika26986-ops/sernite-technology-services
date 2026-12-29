@@ -6,6 +6,7 @@ const routes = require("./routes");
 const { notFound, errorHandler } = require("./middleware/errorMiddleware");
 
 const app = express();
+app.set("trust proxy", 1);
 
 app.use(cors({ origin: env.clientUrl, credentials: true }));
 app.use(express.json({ limit: "1mb" }));
@@ -19,6 +20,7 @@ app.get("/api/health", (req, res) => {
 app.post("/api/contacts", require("./middleware/validateSubmission")("contacts"));
 app.post("/api/inquiries", require("./middleware/validateSubmission")("inquiries"));
 app.use("/api", routes);
+app.use("/api/manage", require("./routes/manageRoutes"));
 app.use("/api/applications", require("./routes/applicationRoutes"));
 
 app.use(notFound);

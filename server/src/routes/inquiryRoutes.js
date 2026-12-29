@@ -1,9 +1,9 @@
 ﻿const express = require("express");
 const { createInquiry, getInquiries, updateInquiryStatus } = require("../controllers/inquiryController");
-const { protect } = require("../middleware/authMiddleware");
+const { protect, optionalAuth } = require("../middleware/authMiddleware");
 const { authorizeRoles } = require("../middleware/roleMiddleware");
 const router = express.Router();
-router.post("/", createInquiry);
+router.post("/", optionalAuth, createInquiry);
 router.get("/", protect, getInquiries);
 router.patch("/:id/status", protect, authorizeRoles("admin", "superadmin"), updateInquiryStatus);
 module.exports = router;

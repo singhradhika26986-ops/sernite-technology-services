@@ -33,4 +33,7 @@ const protect = async (req, res, next) => {
   }
 };
 
-module.exports = { protect };
+// Guests pass through; a supplied token must be valid.
+const optionalAuth = (req, res, next) => (req.headers.authorization ? protect(req, res, next) : next());
+
+module.exports = { protect, optionalAuth };
