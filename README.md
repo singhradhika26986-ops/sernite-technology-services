@@ -1,67 +1,32 @@
 # Sernite Technology Services
 
-Responsive React/Vite website and Express/MongoDB API for the Sernite client brief.
+React website and Express API for the Sernite client brief. The site includes a service catalogue, portfolio, articles, contact and quote forms, careers, and business workspace views.
 
-## Current status
+## Delivery state
 
-The public site includes the 25 requested public page views, including ten service detail routes and a blog detail route. The five account and administration routes currently show their availability status. Their frontend workflows remain incomplete. Existing server account and administration code has not been verified in this work.
+Public business submission flows are available. Dashboard history and content editor components can display supplied records. The demo workspace uses temporary fictional records. Real account integration and persistent dashboard management remain incomplete. Further review is required before a client launch.
 
-Contact, quote and career application forms are connected to business API endpoints. The configured MongoDB Atlas connection failed in this environment. An isolated temporary MongoDB integration test confirmed contact, quote and application persistence. The local preview uses illustrative projects and editorial content. Team profiles, approved testimonials, company contact details and social URLs require client-provided material.
+## Local setup
 
-## Run locally
+Use Node.js 20.19 or newer, or 22.12 or newer.
 
-Requirements are Node.js 20.19+ or 22.12+ and a reachable MongoDB database.
-
-1. Install dependencies with `npm --prefix client install` and `npm --prefix server install`.
-2. Provide the required server environment values in your local environment or local server/.env file. Environment files are excluded from the public repository.
-3. Start the API with `npm --prefix server start`.
-4. Start the frontend with `npm --prefix client run dev`.
-5. Open the Vite URL printed in the terminal. The frontend defaults to `http://localhost:5000/api`. Set `VITE_API_URL` in `client/.env.local` if your API differs.
-
-## Content
-
-Published blogs, projects, careers and testimonials are loaded from the API. Optional editorial and illustrative project records can be added with `node src/seed/seedContent.js` from the server directory after configuring the intended database. Existing records with matching slugs are preserved. Review editorial copy before publishing.
-
-## Verification and preview
-
-`npm --prefix client run build` creates the production build. `npm --prefix client run lint` checks frontend source.
-
-Run `npm --prefix server test` for the temporary MongoDB business integration test. The test requires the server environment values used by the existing application and may download a MongoDB binary.
-
-Screenshots are in `docs/screenshots/desktop`. The preview recording is in `docs/demo-recording`. These were captured against the local full-stack preview. Account and admin screenshots show incomplete status pages. The recording does not demonstrate database persistence.
-
-To reproduce the preview, build the client, start `npm --prefix server run preview` with PREVIEW_PORT set to 5002, install Chromium with `npx playwright install chromium` from the client directory, then run `node scripts/capture.mjs` from that directory.
-
-## Documentation
-
-- [Architecture](docs/architecture.md)
-- [Business API reference](docs/api-docs.md)
-- [Delivery status](docs/delivery-status.md)
-- [Content handoff](docs/content-handoff.md)
-
-## Delivery dependencies
-
-A dedicated GitHub repository with write access and hosting accounts are needed for publication. The source has been published to the linked GitHub repository. A public deployment is still pending. Database-backed form submissions require a reachable MongoDB instance.
-
-
-## Quick local preview
-
-From the project root, run `npm run preview:local` after installing client and server dependencies. See [Local preview guide](docs/local-preview-guide.md).
-
-## Local full-stack evaluation preview
-
-From the project root, run:
-
-    npm --prefix client run build:preview
-    npm --prefix server run preview
-
-Open http://localhost:5001 for the website and http://localhost:5001/docs/hr-presentation.html for the 30-page gallery.
-
-The preview uses a temporary MongoDB instance with illustrative content. It is bound to this computer and does not constitute a public deployment. Data resets when the preview stops. The existing server environment is required.
-
-See [Detailed progress](docs/detailed-progress.md), [HR demonstration script](docs/hr-demo-script.md) and [HR review package](docs/sernite-hr-review.zip). The package contains the gallery, screenshots and preview video for offline review.
+1. Install dependencies with `npm ci --prefix client` and `npm ci --prefix server`.
+2. For an isolated preview, run `npm run preview:local` from the repository root. Open the URL printed by the server. The preview uses a temporary MongoDB instance and its records disappear when it stops.
+3. For separate development servers, start the API with `npm --prefix server run dev` and the client with `npm --prefix client run dev`. The API needs a reachable MongoDB instance and its required environment values.
+4. The client defaults to `http://localhost:5000/api` in development. Set `VITE_API_URL` to the API base URL when using a different address.
 
 ## Hosted build
 
-The single-service build and start commands are documented in [Hosting handoff](docs/hosting-handoff.md). A public deployment is still pending.
+Install client and server dependencies, then run `npm run build` from the repository root. Start the combined website and API with `npm start`.
 
+The hosting service needs the server environment values, including the database connection and listening port. Keep environment values in the hosting service's private configuration. The hosted build uses the same origin for the website and API.
+
+## Public API
+
+The API is served under `/api`. See [API documentation](docs/api-docs.md) for public endpoints and request fields. The health endpoint is `/api/health`.
+
+## Verification
+
+The local public journey checks require a running isolated preview and Playwright Chromium. From the client directory run `node scripts/check-public-journeys.mjs`. The default preview address is `http://127.0.0.1:5011`. Set `REVIEW_URL` for a different local preview. These checks submit fictional records to that preview.
+
+See [Delivery review](docs/delivery-review.md) for evidence and remaining work, and [Architecture](docs/architecture.md) for the project structure.

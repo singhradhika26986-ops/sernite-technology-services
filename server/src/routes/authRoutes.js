@@ -2,8 +2,9 @@
 const { registerUser, loginUser, loginAdmin, getMe } = require("../controllers/authController");
 const { protect } = require("../middleware/authMiddleware");
 const router = express.Router();
-router.post("/register", registerUser);
-router.post("/login", loginUser);
-router.post("/admin/login", loginAdmin);
+const limit = require("../middleware/rateLimit");
+router.post("/register", limit(), registerUser);
+router.post("/login", limit(), loginUser);
+router.post("/admin/login", limit(), loginAdmin);
 router.get("/me", protect, getMe);
 module.exports = router;
