@@ -16,7 +16,7 @@ function useLoad(load){
 }
 function Bar({error}){
  const {logout}=useAuth();
- return <div className="wrap actions">{error&&<p className="notice error" role="alert">{error}</p>}<button type="button" className="outline" onClick={logout}>Sign out</button></div>;
+ return <div className="wrap actions" style={{paddingBlock:'1.5rem'}}>{error&&<p className="notice error" role="alert">{error}</p>}<button type="button" className="outline" onClick={logout}>Sign out</button></div>;
 }
 const loadMine=()=>Promise.all([request('/inquiries'),request('/applications/mine')]).then(([inquiries,applications])=>
  ({inquiries,applications:applications.map(a=>({...a,title:a.job?.title||'Removed role'}))}));

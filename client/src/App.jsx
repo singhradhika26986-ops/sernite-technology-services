@@ -31,7 +31,6 @@ const account = () => import('./AccountPages');
 const UserDashboard = page(account, 'UserDashboard');
 const AdminDashboard = page(account, 'AdminDashboard');
 const AdminInquiries = page(account, 'AdminInquiries');
-const DemoWorkspace = lazy(() => import('./DemoWorkspace'));
 export default function App(){return <AuthProvider><BrowserRouter><Suspense fallback={<p className="wrap section" role="status">Loading page...</p>}><Routes><Route element={<Layout/>}>
  <Route index element={<Home/>}/><Route path="search" element={<SearchPage/>}/><Route path="about" element={<About/>}/>
  <Route path="services" element={<Services/>}/><Route path="services/:slug" element={<ServiceDetail/>}/>
@@ -41,7 +40,6 @@ export default function App(){return <AuthProvider><BrowserRouter><Suspense fall
  <Route path="team" element={<Team/>}/><Route path="careers" element={<Careers/>}/>
  <Route path="blog" element={<Blog/>}/><Route path="blog/:slug" element={<BlogDetail/>}/>
  <Route path="testimonials" element={<Testimonials/>}/><Route path="faq" element={<FAQ/>}/><Route path="quote" element={<Quote/>}/>
- <Route path="demo/workspace/:view" element={<DemoWorkspace/>}/>
  <Route path="register" element={<Register/>}/><Route path="login" element={<Login/>}/>
  <Route path="dashboard" element={<RequireRole type="user"><UserDashboard/></RequireRole>}/>
  <Route path="admin" element={<RequireRole type="admin"><AdminDashboard/></RequireRole>}/>
